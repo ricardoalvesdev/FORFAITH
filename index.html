@@ -178,7 +178,7 @@
         <div class="mega"><div class="mega-cols">
           <div><h5>Footwear</h5><a href="product.html">Skate Shoe — Vintage Black</a><a href="product-green.html">Skate Shoe — Vintage Green</a><a href="product-oxblood.html">Skate Shoe — Oxblood</a><a href="product-white.html">Skate Shoe — Vintage White</a><a href="shoes.html">All Footwear</a></div>
           <div><h5>T-Shirts</h5><a href="product-tee.html">State T-Shirt</a><a href="product-tee-emblem.html">Emblem T-Shirt</a><a href="product-tee-essential.html">Essential T-Shirt</a><a href="product-tee-nostalgia.html">Nostalgia T-Shirt</a><a href="shirts.html">All T-Shirts</a></div>
-          <div><h5>Hoodies</h5><a href="product-hoodie.html">Zip Hoodie — Grey</a><a href="hoodies.html">All Hoodies</a></div>
+          <div><h5>Hoodies</h5><a href="product-hoodie.html">Zip Hoodie — Grey</a><a href="product-hoodie-black.html">Pullover Hoodie — Black</a><a href="hoodies.html">All Hoodies</a></div>
           <div><h5>Collections</h5><a href="collection.html">Core Collection</a><a href="shoes.html">Shoes</a><a href="shirts.html">Shirts</a><a href="about.html">The House</a></div>
         </div></div>
       </div>
@@ -305,7 +305,8 @@ const PRODUCTS=[
   {name:"FAITH SKATE SHOE",color:"Oxblood",price:134.99,sale:null,badge:"New",img:"images/shoeC/shoe_C_03.jpg",fb:"",img2:"images/shoeC/shoe_C_04.jpg",fb2:"",href:"product-oxblood.html",nofilter:true},
   {name:"FAITH SKATE SHOE",color:"Vintage White",price:134.99,sale:null,badge:"New",img:"images/shoeD/shoe_D_03.jpg",fb:"",img2:"images/shoeD/shoe_D_05.jpg",fb2:"",href:"product-white.html",nofilter:true},
   {name:"FOR FAITH NOSTALGIA T-SHIRT",color:"White",price:49.99,sale:null,badge:"New",img:"images/shirtD/tee_D_01.jpg",fb:"",img2:"images/shirtD/tee_D_02.jpg",fb2:"",href:"product-tee-nostalgia.html",nofilter:true},
-  {name:"FOR FAITH ZIP HOODIE",color:"Grey",price:99.99,sale:null,badge:"New",img:"images/hoodieA/hoodie_A_01.jpg",fb:"",img2:"images/hoodieA/hoodie_A_02.jpg",fb2:"",href:"product-hoodie.html",nofilter:true}
+  {name:"FOR FAITH ZIP HOODIE",color:"Grey",price:99.99,sale:null,badge:"New",img:"images/hoodieA/hoodie_A_01.jpg",fb:"",img2:"images/hoodieA/hoodie_A_02.jpg",fb2:"",href:"product-hoodie.html",nofilter:true},
+  {name:"FOR FAITH PULLOVER HOODIE",color:"Black",price:99.99,sale:null,badge:"New",img:"images/hoodieB/hoodie_B_01.jpg",fb:"",img2:"images/hoodieB/hoodie_B_02.jpg",fb2:"",href:"product-hoodie-black.html",nofilter:true}
 ];
 
 const eur=n=>"€"+Number(n).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -418,7 +419,8 @@ function renderCart(){
     {n:"For Faith Emblem T-Shirt",c:"White",p:49.99,h:"product-tee-emblem.html",i:"images/shirtB/tee_B_01.jpg",k:"tee tshirt t-shirt shirt top white emblem"},
     {n:"For Faith Essential T-Shirt",c:"Vintage Black",p:49.99,h:"product-tee-essential.html",i:"images/shirtC/tee_C_01.jpg",k:"tee tshirt t-shirt shirt top black essential"},
     {n:"For Faith Nostalgia T-Shirt",c:"White",p:49.99,h:"product-tee-nostalgia.html",i:"images/shirtD/tee_D_01.jpg",k:"tee tshirt t-shirt shirt top white nostalgia 1991 print"},
-    {n:"For Faith Zip Hoodie",c:"Grey",p:99.99,h:"product-hoodie.html",i:"images/hoodieA/hoodie_A_01.jpg",k:"hoodie hooded sweatshirt zip grey jumper"}
+    {n:"For Faith Zip Hoodie",c:"Grey",p:99.99,h:"product-hoodie.html",i:"images/hoodieA/hoodie_A_01.jpg",k:"hoodie hooded sweatshirt zip grey jumper"},
+    {n:"For Faith Pullover Hoodie",c:"Black",p:99.99,h:"product-hoodie-black.html",i:"images/hoodieB/hoodie_B_01.jpg",k:"hoodie hooded sweatshirt pullover black jumper"}
   ];
   const eur=n=>"\u20ac"+Number(n).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
   const ov=document.getElementById('srchOv'), input=document.getElementById('srchInput'), res=document.getElementById('srchRes');
