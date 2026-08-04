@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR FAITH — Ready to wear footwear</title>
+<meta name="description" content="FOR FAITH. A footwear house built on craft, conviction and quiet luxury. Shop the collection online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;--ink:#0d0d0d;--soft:#767676;--line:#ececec;--sale:#b23b3b;
+    --pad:clamp(16px,3.4vw,40px);--top:0px;--nav:56px;
+    --font:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.4;font-weight:400}
+  a{color:inherit;text-decoration:none}
+  img,video{display:block;width:100%;height:100%;object-fit:cover}
+  .duo img{filter:grayscale(100%) contrast(1.04) brightness(1.02)}
+
+  #topbar{position:fixed;top:0;left:0;right:0;z-index:70;transition:background .35s,color .35s,border-color .35s;color:#fff}
+  .announce{height:var(--top);display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.22em;text-transform:uppercase;background:var(--ink);color:#fff}
+  .nav{height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
+  .nav-side{display:flex;align-items:center;gap:22px;flex:1}
+  .nav-side.right{justify-content:flex-end}
+  .nav-link{font-size:11px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;position:relative;padding:6px 0}
+  .nav-link::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .28s}
+  .nav-link:hover::after{width:100%}
+  .brand{flex:0 0 auto;font-weight:800;font-size:18px;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
+  .iconbtn{background:none;border:none;cursor:pointer;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:inherit}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+  .burger span{width:20px;height:1.5px;background:currentColor}
+  #topbar.scrolled{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+  @media(max-width:900px){.nav-link{display:none}.burger{display:flex}.nav-side{gap:14px}.brand{font-size:15px;letter-spacing:.26em}}
+
+  .mega{position:absolute;left:0;right:0;top:100%;background:#fff;color:var(--ink);border-top:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.06);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s;padding:36px var(--pad)}
+  .has-mega:hover .mega,.mega:hover{opacity:1;visibility:visible;transform:none}
+  .mega-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;max-width:1100px}
+  .mega h5{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+  .mega a{display:block;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:7px 0}
+  .mega a:hover{opacity:.6}
+  @media(max-width:900px){.mega{display:none}}
+
+  /* Full-bleed image blocks — all overlay text sits BOTTOM-LEFT */
+  /* Overlay caption — centered, matching CB (uppercase 700 title + lowercase underlined link) */
+  .hero,.banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff}
+  .hero{height:100vh;min-height:560px;align-items:flex-end}
+  .banner{height:100vh;min-height:560px;align-items:flex-end}
+  .hero .overlay-copy,.banner .overlay-copy{padding-bottom:clamp(28px,5vw,56px)}
+  .hero .ph,.banner .ph{position:absolute;inset:0}
+  .hero::after,.banner::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22)}
+  .overlay-copy{position:relative;z-index:2;padding:0 var(--pad);text-align:center}
+  .overlay-copy h1,.overlay-copy h2{letter-spacing:.04em;text-transform:uppercase;font-weight:700;line-height:1;margin:0 0 14px}
+  .overlay-copy h1{font-size:clamp(18px,1.65vw,24px)}
+  .overlay-copy h2{font-size:clamp(24px,2.2vw,32px)}
+  .overlay-copy h2.big{font-size:clamp(38px,6vw,86px);letter-spacing:.02em}
+  .viewlink{display:inline-block;font-size:12px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+  /* Product carousel — flush under the banner, like CB */
+  .prow{background:#fff;padding-top:0}
+  .carousel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 clamp(18px,2.4vw,30px);scrollbar-width:none;cursor:grab}
+  .carousel::-webkit-scrollbar{display:none}
+  .carousel.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .carousel.dragging *{pointer-events:none}
+  .carousel img{-webkit-user-drag:none;user-select:none}
+  .card{flex:0 0 calc((100% - 24px)/4);scroll-snap-align:start;background:transparent}
+  @media(max-width:1000px){.card{flex-basis:calc((100% - 16px)/3)}}
+  @media(max-width:680px){.card{flex-basis:calc((100% - 8px)/2)}}
+  .card .media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ebe9e5}
+  .card .media .swap{position:absolute;inset:0;opacity:0}
+  .card:hover .media .swap{opacity:1}
+  /* CB-style card text: badge over image bottom-left; name + price on one row */
+  .badge{position:absolute;bottom:8px;left:10px;z-index:3;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .card .info{padding:5px 10px 10px;text-align:left}
+  .card .toprow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .card .name{font-size:12px;letter-spacing:.02em;text-transform:uppercase;font-weight:700}
+  .card .color{font-size:10.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.03em;margin-top:4px}
+  .card .price{font-size:12px;letter-spacing:.02em;white-space:nowrap}
+  .card .price .was{color:var(--soft);text-decoration:line-through;margin-right:6px}
+  .card .price .now{color:var(--sale)}
+
+  /* Category tiles — labels BOTTOM-LEFT (CB style) */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+  .tiles.two{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.tiles,.tiles.two{grid-template-columns:1fr}}
+  .tile{position:relative;aspect-ratio:3/4;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start}
+  .tile.wide{aspect-ratio:3/2}
+  .tile .ph{position:absolute;inset:0}
+  .tile img{transition:transform .7s}
+  .tile:hover img{transform:scale(1.05)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.4),transparent 50%)}
+  .tile .tc{position:relative;z-index:2;text-align:left;color:#fff;padding:24px}
+  .tile .tc span{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  .tile .tc small{display:inline-block;margin-left:14px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #fff;padding-bottom:2px}
+  /* CB-style tiles: no gradient, small white label bottom-left */
+  .tiles.plain .tile::after{display:none}
+  .tiles.plain .tile{aspect-ratio:1/1}
+  .tile .chip{position:absolute;left:12px;bottom:12px;z-index:2;background:#fff;color:var(--ink);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:6px 9px}
+  /* anchor a tall crop to the bottom of the frame */
+  .ph.bottom img{object-position:bottom}
+
+  footer{background:#fff;color:var(--ink);padding:clamp(40px,6vw,68px) var(--pad) 24px;border-top:1px solid var(--line);margin-top:clamp(40px,5vw,64px)}
+  .foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,3vw,30px);padding-bottom:28px}
+  .foot-menu a{font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+  .foot-menu a:hover{opacity:.55}
+  .foot-signup{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 0;border-top:1px solid var(--line)}
+  .foot-signup span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .foot-signup form{display:flex;align-items:center;border-bottom:1px solid var(--ink);min-width:min(340px,84vw)}
+  .foot-signup input{flex:1;border:none;background:none;padding:8px 2px;font-size:12px;letter-spacing:.04em;outline:none}
+  .foot-signup button{background:none;border:none;cursor:pointer;font-size:16px;padding:0 6px;line-height:1}
+  .foot-logo{padding:12px 0 26px}
+  .foot-logo svg{width:100%;height:auto;display:block}
+  .foot-social{display:flex;justify-content:center;gap:22px;padding-bottom:26px}
+  .foot-social a{width:20px;height:20px;display:block;opacity:.85;transition:opacity .2s}
+  .foot-social a:hover{opacity:1}
+  .foot-social svg{width:100%;height:100%;fill:var(--ink)}
+  .foot-pay{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-bottom:26px}
+  .foot-pay span{border:1px solid var(--line);border-radius:4px;font-size:8.5px;letter-spacing:.06em;padding:6px 9px;color:var(--soft);text-transform:uppercase}
+  .foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+  .legal-links{display:flex;flex-wrap:wrap;gap:16px}
+  .legal-links a:hover{color:var(--ink)}
+
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,88vw);background:#fff;z-index:90;transform:translateX(100%);transition:transform .38s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+  .drawer.left{left:0;right:auto;transform:translateX(-100%)}
+  .drawer.open{transform:none}
+  .dhead{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);border-bottom:1px solid var(--line)}
+  .dhead .t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .dclose{background:none;border:none;font-size:24px;cursor:pointer;line-height:1}
+  .dbody{padding:8px var(--pad);overflow:auto;flex:1}
+  .mlink{display:block;padding:16px 0;font-size:15px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  .cempty{color:var(--soft);font-size:13px;text-align:center;padding:36px 0}
+  .cline{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+  .cline .th{width:52px;height:64px;background:#eee;flex:0 0 auto;overflow:hidden}
+  .cline .cn{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .cline .cp{font-size:11px;color:var(--soft);margin-top:3px}
+  .dfoot{border-top:1px solid var(--line);padding:18px var(--pad)}
+  .dfoot .row{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+  .cta.dark{display:block;text-align:center;width:100%;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <nav class="nav">
+    <div class="nav-side">
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="nav-link has-mega">Shop
+        <div class="mega"><div class="mega-cols">
+          <div><h5>Footwear</h5><a href="#">Sneakers</a><a href="#">Boots</a><a href="#">Loafers</a><a href="#">Mules</a><a href="#">All Footwear</a></div>
+          <div><h5>Collections</h5><a href="#">New Season</a><a href="#">Core Collection</a><a href="#">T-Shirts</a></div>
+          <div><h5>By Colour</h5><a href="#">Black</a><a href="#">White</a><a href="#">Stone</a><a href="#">Oxblood</a></div>
+          <div><h5>More</h5><a href="#">Gift Cards</a><a href="#">Care &amp; Repair</a><a href="#">Sale</a></div>
+        </div></div>
+      </div>
+      <a href="shirts.html" class="nav-link">Shirts</a>
+      <a href="shoes.html" class="nav-link">Shoes</a>
+      <a href="hoodies.html" class="nav-link">Hoodies</a>
+      <a href="collection.html" class="nav-link">Collection</a>
+      <a href="about.html" class="nav-link">The House</a>
+    </div>
+    <a href="#" class="brand">For Faith</a>
+    <div class="nav-side right">
+      <div class="nav-link">Search</div>
+      <div class="nav-link">Account</div>
+      <button class="iconbtn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ph"><video autoplay muted loop playsinline preload="auto" poster="images/hero.jpg"><source src="images/cosmos_1354614474.mp4" type="video/mp4"></video></div>
+  <div class="overlay-copy">
+    <h1>Move with purpose</h1>
+    <a href="collection.html" class="viewlink">view collection</a>
+  </div>
+</section>
+
+<!-- PRODUCT ROW 1 (no heading) -->
+<section id="rowA" class="prow"><div class="carousel" data-row="a"></div></section>
+
+<!-- BANNER — simple bottom-left label -->
+<section class="banner">
+  <div class="ph"><img alt="For Faith Sake Shoe" src="images/banner-skate.jpg" data-fb="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=2000&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div>
+  <div class="overlay-copy">
+    <h2>For Faith Sake Shoe</h2>
+    <a href="collection.html" class="viewlink">view collection</a>
+  </div>
+</section>
+
+<!-- PRODUCT ROW 2 (no heading) -->
+<section id="rowB" class="prow"><div class="carousel" data-row="b"></div></section>
+
+<!-- CATEGORY TILES -->
+<section>
+  <div class="tiles two plain">
+    <a class="tile" href="shoes.html"><div class="ph bottom"><img alt="Shoes" src="images/shoes_cover.jpg" data-fb="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=1400&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div><span class="chip">Shoes</span></a>
+    <a class="tile" href="hoodies.html"><div class="ph"><img alt="Hoodies" src="images/hoodies_cover.jpg" data-fb="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1400&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div><span class="chip">Hoodies</span></a>
+  </div>
+</section>
+
+<!-- BANNER — Core Collection -->
+<section class="banner">
+  <div class="ph"><img alt="Core Collection" src="images/collection_cover.webp" data-fb="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=2000&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div>
+  <div class="overlay-copy">
+    <h2>Core Collection</h2>
+    <a href="collection.html" class="viewlink">view collection</a>
+  </div>
+</section>
+
+<!-- WIDE TILES -->
+<section>
+  <div class="tiles two plain">
+    <a class="tile" href="shirts.html"><div class="ph"><img alt="Shirts" src="images/shirts_cover.webp" data-fb="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=1400&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div><span class="chip">Shirts</span></a>
+    <a class="tile" href="#rowA"><div class="ph"><img alt="Accessories" src="images/accessories_cover.jpg" data-fb="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=1400&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div><span class="chip">Accessories</span></a>
+  </div>
+</section>
+
+<footer>
+  <nav class="foot-menu">
+    <a href="#">Contact</a><a href="#">Shipping &amp; Returns</a><a href="#">T&amp;C's</a><a href="#">Privacy Policy</a><a href="#">Careers</a><a href="#">Stockists</a>
+  </nav>
+  <div class="foot-signup">
+    <span>Sign up to our mailing list for exclusive access</span>
+    <form onsubmit="return false"><input type="email" placeholder="Email" aria-label="Email"><button type="submit" aria-label="Subscribe">→</button></form>
+  </div>
+  <div class="foot-logo">
+    <svg viewBox="0 0 1200 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="For Faith">
+      <text x="600" y="150" text-anchor="middle" font-family="Hanken Grotesk, Arial, sans-serif" font-weight="800" font-size="180" letter-spacing="4" fill="#0d0d0d">FOR FAITH</text>
+    </svg>
+  </div>
+  <div class="foot-social">
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.42.37 1.06.42 2.23.06 1.27.07 1.65.07 4.86s0 3.6-.07 4.86c-.05 1.17-.25 1.8-.42 2.23a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.17-1.06.37-2.23.42-1.27.06-1.65.07-4.9.07s-3.6 0-4.86-.07c-1.17-.05-1.8-.25-2.23-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.42-.37-1.06-.42-2.23C2.21 15.6 2.2 15.2 2.2 12s0-3.6.07-4.86c.05-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.17 1.06-.37 2.23-.42C8.4 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.5.01-4.74.07-.9.04-1.38.19-1.7.32-.43.16-.74.36-1.06.68-.32.32-.52.63-.68 1.06-.13.32-.28.8-.32 1.7C3.4 8.5 3.4 8.85 3.4 12s.01 3.5.07 4.74c.04.9.19 1.38.32 1.7.16.43.36.74.68 1.06.32.32.63.52 1.06.68.32.13.8.28 1.7.32 1.24.06 1.6.07 4.74.07s3.5-.01 4.74-.07c.9-.04 1.38-.19 1.7-.32.43-.16.74-.36 1.06-.68.32-.32.52-.63.68-1.06.13-.32.28-.8.32-1.7.06-1.24.07-1.6.07-4.74s-.01-3.5-.07-4.74c-.04-.9-.19-1.38-.32-1.7a2.85 2.85 0 0 0-.68-1.06 2.85 2.85 0 0 0-1.06-.68c-.32-.13-.8-.28-1.7-.32C15.5 4.01 15.15 4 12 4Zm0 3.06A4.94 4.94 0 1 1 12 17a4.94 4.94 0 0 1 0-9.94Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.14-.9a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg></a>
+    <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.82c-.9-.6-1.5-1.5-1.72-2.57a4.2 4.2 0 0 1-.06-.75h-2.9v11.3c0 1.36-1.1 2.46-2.46 2.46a2.46 2.46 0 1 1 .74-4.8V8.5a5.37 5.37 0 0 0-.74-.05A5.37 5.37 0 1 0 14.8 13.8V8.2a7.1 7.1 0 0 0 4.15 1.33V6.63a4.2 4.2 0 0 1-2.35-.8Z"/></svg></a>
+    <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.5a3 3 0 0 0-2.1-2.13C19.05 4.9 12 4.9 12 4.9s-7.05 0-8.9.47A3 3 0 0 0 1 7.5C.53 9.36.53 12 .53 12S.53 14.64 1 16.5a3 3 0 0 0 2.1 2.13c1.85.47 8.9.47 8.9.47s7.05 0 8.9-.47A3 3 0 0 0 23 16.5c.47-1.86.47-4.5.47-4.5S23.47 9.36 23 7.5ZM9.75 15.4V8.6l5.9 3.4-5.9 3.4Z"/></svg></a>
+    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+  </div>
+  <div class="foot-pay">
+    <span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span><span>Apple Pay</span><span>Google Pay</span><span>Shop Pay</span>
+  </div>
+  <div class="foot-legal">
+    <span>© 2026 For Faith</span>
+    <div class="legal-links"><a href="#">Refund policy</a><a href="#">Privacy policy</a><a href="#">Terms of service</a><a href="#">Shipping policy</a><a href="#">Contact information</a></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer left" id="menuDrawer">
+  <div class="dhead"><span class="t">Menu</span><button class="dclose" data-close>×</button></div>
+  <div class="dbody">
+    <a href="#rowA" class="mlink" data-close>Shop</a>
+    <a href="collection.html" class="mlink" data-close>Collection</a>
+    <a href="#" class="mlink" data-close>The House</a>
+    <a href="#" class="mlink" data-close>Account</a>
+    <a href="#" class="mlink" data-close>Search</a>
+  </div>
+</aside>
+<aside class="drawer" id="cartDrawer">
+  <div class="dhead"><span class="t">Cart</span><button class="dclose" data-close>×</button></div>
+  <div class="dbody" id="cartBody"><p class="cempty">Your cart is empty.</p></div>
+  <div class="dfoot"><div class="row"><span>Subtotal</span><span id="subtotal">£0</span></div><a href="#" class="cta dark">Checkout</a></div>
+</aside>
+
+<script>
+/* ================= PRODUCTS =================
+   Each product points at a local file in images/.
+   fb = stock fallback shown until you add the local file.
+============================================== */
+const PRODUCTS=[
+  {name:"FOR FAITH STATE T-SHIRT",color:"Vintage White",price:49.99,sale:null,badge:"New",img:"images/shirtA/tee_A_02.jpg",fb:"",img2:"images/shirtA/tee_A_01.jpg",fb2:"",href:"product-tee.html",nofilter:true},
+  {name:"FOR FAITH EMBLEM T-SHIRT",color:"White",price:49.99,sale:null,badge:"New",img:"images/shirtB/tee_B_01.jpg",fb:"",img2:"images/shirtB/tee_B_02.jpg",fb2:"",href:"product-tee-emblem.html",nofilter:true},
+  {name:"FOR FAITH ESSENTIAL T-SHIRT",color:"Vintage Black",price:49.99,sale:null,badge:"New",img:"images/shirtC/tee_C_01.jpg",fb:"",img2:"images/shirtC/tee_C_02.jpg",fb2:"",href:"product-tee-essential.html",nofilter:true},
+  {name:"FAITH SKATE SHOE",color:"Vintage Black",price:134.99,sale:null,badge:"New",img:"images/shoeA/shoe_A_01.jpg",fb:"",img2:"images/shoeA/shoe_A_05.jpg",fb2:"",href:"product.html",nofilter:true},
+  {name:"FAITH SKATE SHOE",color:"Vintage Green",price:144.99,sale:null,badge:"New",img:"images/shoeB/shoe_B_01.jpg",fb:"",img2:"images/shoeB/shoe_B_05.jpg",fb2:"",href:"product-green.html",nofilter:true},
+  {name:"FAITH SKATE SHOE",color:"Oxblood",price:134.99,sale:null,badge:"New",img:"images/shoeC/shoe_C_03.jpg",fb:"",img2:"images/shoeC/shoe_C_04.jpg",fb2:"",href:"product-oxblood.html",nofilter:true},
+  {name:"FAITH SKATE SHOE",color:"Vintage White",price:134.99,sale:null,badge:"New",img:"images/shoeD/shoe_D_03.jpg",fb:"",img2:"images/shoeD/shoe_D_05.jpg",fb2:"",href:"product-white.html",nofilter:true},
+  {name:"FOR FAITH NOSTALGIA T-SHIRT",color:"White",price:49.99,sale:null,badge:"New",img:"images/shirtD/tee_D_01.jpg",fb:"",img2:"images/shirtD/tee_D_02.jpg",fb2:"",href:"product-tee-nostalgia.html",nofilter:true},
+  {name:"FOR FAITH ZIP HOODIE",color:"Grey",price:99.99,sale:null,badge:"New",img:"images/hoodieA/hoodie_A_01.jpg",fb:"",img2:"images/hoodieA/hoodie_A_02.jpg",fb2:"",href:"product-hoodie.html",nofilter:true}
+];
+
+const eur=n=>"€"+Number(n).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
+/* Clean grey placeholder so a missing/blocked image never shows a broken icon */
+const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><rect width="800" height="1000" fill="#e6e3de"/></svg>');
+function imgErr(el){
+  const fb=el.getAttribute('data-fb');
+  if(fb){el.removeAttribute('data-fb');el.src=fb;return;}
+  el.onerror=null;el.src=PH;
+}
+
+function cardHTML(p,i){
+  const soldOut=p.badge&&p.badge.toLowerCase()==='sold out';
+  const badgeText=p.badge?p.badge:(p.sale?'Sale':'');
+  const price=p.sale?`<span class="price"><span class="was">${eur(p.price)}</span><span class="now">${eur(p.sale)}</span></span>`:`<span class="price">${eur(p.price)}</span>`;
+  const inner=`
+    <div class="media${p.nofilter?'':' duo'}">
+      ${badgeText?`<span class="badge">${badgeText}</span>`:''}
+      <img class="base" alt="${p.name} ${p.color}" src="${p.img}" data-fb="${p.fb}" onerror="imgErr(this)">
+      ${p.img2?`<img class="swap" alt="" src="${p.img2}" data-fb="${p.fb2||''}" onerror="imgErr(this)">`:''}
+    </div>
+    <div class="info">
+      <div class="toprow"><span class="name">${p.name}</span>${price}</div>
+      ${p.color?`<div class="color">${p.color}</div>`:''}
+    </div>`;
+  return p.href?`<a class="card" href="${p.href}">${inner}</a>`:`<article class="card">${inner}</article>`;
+}
+/* Top row: shoes and shirts interleaved */
+const rowA=(()=>{
+  const shoes=[],shirts=[];
+  PRODUCTS.forEach((p,i)=>(/SHOE/i.test(p.name)?shoes:shirts).push({p,i}));
+  const out=[];
+  for(let n=0;n<Math.max(shoes.length,shirts.length);n++){
+    if(shoes[n])out.push(shoes[n]);
+    if(shirts[n])out.push(shirts[n]);
+  }
+  return out;
+})();
+/* Second row starts on the first shoe (Vintage Black) */
+const startB=PRODUCTS.findIndex(p=>p.name==="FAITH SKATE SHOE"&&p.color==="Vintage Black");
+const rowB=PRODUCTS.map((_,i)=>(i+startB)%PRODUCTS.length).map(i=>({p:PRODUCTS[i],i}));
+document.querySelector('[data-row="a"]').innerHTML=rowA.map(x=>cardHTML(x.p,x.i)).join('');
+document.querySelector('[data-row="b"]').innerHTML=rowB.map(x=>cardHTML(x.p,x.i)).join('');
+
+/* Click-and-drag scrolling on the product carousels */
+document.querySelectorAll('.carousel').forEach(el=>{
+  let down=false,startX=0,startLeft=0,moved=0;
+  el.addEventListener('mousedown',e=>{
+    if(e.button!==0)return;
+    down=true;moved=0;
+    startX=e.pageX;startLeft=el.scrollLeft;
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove',e=>{
+    if(!down)return;
+    const dx=e.pageX-startX;
+    if(Math.abs(dx)>4&&!el.classList.contains('dragging'))el.classList.add('dragging');
+    moved=Math.max(moved,Math.abs(dx));
+    el.scrollLeft=startLeft-dx;
+  });
+  window.addEventListener('mouseup',()=>{
+    if(!down)return;
+    down=false;
+    if(el.classList.contains('dragging')){
+      el.classList.remove('dragging');
+      /* swallow the click that follows a drag so cards don't navigate */
+      el.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();},{capture:true,once:true});
+    }
+  });
+  el.addEventListener('dragstart',e=>e.preventDefault());
+});
+
+const topbar=document.getElementById('topbar');
+const onScroll=()=>topbar.classList.toggle('scrolled',window.scrollY>window.innerHeight-120);
+onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+const overlay=document.getElementById('overlay'),menu=document.getElementById('menuDrawer'),cart=document.getElementById('cartDrawer');
+const open=d=>{overlay.classList.add('open');d.classList.add('open');document.body.style.overflow='hidden'};
+const closeAll=()=>{overlay.classList.remove('open');menu.classList.remove('open');cart.classList.remove('open');document.body.style.overflow=''};
+document.getElementById('burger').onclick=()=>open(menu);
+document.getElementById('cartBtn').onclick=()=>open(cart);
+overlay.onclick=closeAll;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+
+let items=[];
+function renderCart(){
+  const body=document.getElementById('cartBody');
+  document.getElementById('cartCount').textContent=items.length;
+  if(!items.length){body.innerHTML='<p class="cempty">Your cart is empty.</p>';document.getElementById('subtotal').textContent='€0,00';return;}
+  body.innerHTML=items.map(p=>`<div class="cline"><div class="th duo"><img alt="" src="${p.img}" data-fb="${p.fb}" onerror="imgErr(this)"></div><div><div class="cn">${p.name}</div><div class="cp">${p.color} · ${eur(p.sale||p.price)}</div></div></div>`).join('');
+  document.getElementById('subtotal').textContent=eur(items.reduce((s,p)=>s+(p.sale||p.price),0));
+}
+</script>
+</body>
+</html>
