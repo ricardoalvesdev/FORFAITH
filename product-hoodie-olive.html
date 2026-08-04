@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR FAITH ZIP HOODIE — For Faith</title>
+<meta name="description" content="The For Faith Zip Hoodie by For Faith. Built on a classic low-profile skate silhouette with premium materials and hand-finished details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;--ink:#0d0d0d;--soft:#767676;--line:#ececec;--sale:#b23b3b;
+    --pad:clamp(16px,3.4vw,40px);--top:0px;--nav:56px;
+    --font:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45;font-weight:400}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+
+  /* Header (solid on product page) */
+  #topbar{position:sticky;top:0;z-index:70;background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+  .announce{height:var(--top);display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.22em;text-transform:uppercase;background:var(--ink);color:#fff}
+  .nav{height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
+  .nav-side{display:flex;align-items:center;gap:22px;flex:1}
+  .nav-side.right{justify-content:flex-end}
+  .nav-link{font-size:11px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;position:relative;padding:6px 0}
+  .nav-link::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .28s}
+  .nav-link:hover::after{width:100%}
+  .brand{flex:0 0 auto;font-weight:800;font-size:18px;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
+  .iconbtn{background:none;border:none;cursor:pointer;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:inherit}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+  .burger span{width:20px;height:1.5px;background:currentColor}
+  @media(max-width:900px){.nav-link{display:none}.burger{display:flex}.nav-side{gap:14px}.brand{font-size:15px;letter-spacing:.26em}}
+
+  /* ===== Product layout: gallery left, sticky panel right (CB pattern) ===== */
+  .pwrap{display:grid;grid-template-columns:1fr minmax(360px,32%);align-items:start}
+  @media(max-width:900px){.pwrap{grid-template-columns:1fr}}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .gallery .g{aspect-ratio:4/5;background:#f4f4f4;overflow:hidden}
+  .gallery .g.full{grid-column:1/-1;aspect-ratio:4/5}
+  .panel{position:sticky;top:calc(var(--top) + var(--nav));padding:clamp(24px,3vw,48px)}
+  @media(max-width:900px){.panel{position:static;padding:20px var(--pad) 40px}}
+  .crumb{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+  .crumb a:hover{color:var(--ink)}
+  .ptitle{font-size:clamp(20px,2vw,26px);letter-spacing:.03em;text-transform:uppercase;font-weight:800}
+  .pprice{font-size:15px;margin-top:8px}
+  .pcolor{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+  .sizes-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 10px;font-weight:700}
+  .sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .size{border:1px solid var(--line);background:#fff;padding:11px 0;text-align:center;font-size:12px;cursor:pointer;transition:.15s;font-family:inherit}
+  .size:hover{border-color:var(--ink)}
+  .size.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .stock{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:16px 0 10px}
+  .atc{display:block;width:100%;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:15px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.2s;font-family:inherit}
+  .atc:hover{background:#fff;color:var(--ink)}
+  .desc{margin-top:30px;font-size:13.5px;color:#333;line-height:1.65}
+  .desc p+p{margin-top:12px}
+  .desc .note{margin-top:14px;font-size:12px;color:var(--soft)}
+  .accordion{margin-top:30px;border-top:1px solid var(--line)}
+  .acc{border-bottom:1px solid var(--line)}
+  .acc summary{list-style:none;cursor:pointer;padding:15px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary::after{content:"+";font-size:15px;font-weight:400}
+  .acc[open] summary::after{content:"–"}
+  .acc .body{padding:0 0 16px;font-size:13px;color:#444;line-height:1.6}
+
+  /* Related row */
+  .related-head{padding:clamp(40px,5vw,64px) var(--pad) 16px;font-size:clamp(15px,2vw,20px);letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+  .carousel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 clamp(18px,2.4vw,30px);scrollbar-width:none}
+  .carousel::-webkit-scrollbar{display:none}
+  .card{flex:0 0 calc((100% - 24px)/4);scroll-snap-align:start}
+  @media(max-width:1000px){.card{flex-basis:calc((100% - 16px)/3)}}
+  @media(max-width:680px){.card{flex-basis:calc((100% - 8px)/2)}}
+  .card .media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ebe9e5}
+  .duo img{filter:grayscale(100%) contrast(1.04) brightness(1.02)}
+  .card .media .swap{position:absolute;inset:0;opacity:0}
+  .card:hover .media .swap{opacity:1}
+  .badge{position:absolute;bottom:8px;left:10px;z-index:3;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .card .info{padding:5px 10px 10px;text-align:left}
+  .card .toprow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .card .name{font-size:12px;letter-spacing:.02em;text-transform:uppercase;font-weight:700}
+  .card .color{font-size:10.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.03em;margin-top:4px}
+  .card .price{font-size:12px;letter-spacing:.02em;white-space:nowrap}
+
+  /* Footer (same as home) */
+  footer{background:#fff;color:var(--ink);padding:clamp(40px,6vw,68px) var(--pad) 24px;border-top:1px solid var(--line)}
+  .foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,3vw,30px);padding-bottom:28px}
+  .foot-menu a{font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+  .foot-menu a:hover{opacity:.55}
+  .foot-signup{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 0;border-top:1px solid var(--line)}
+  .foot-signup span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .foot-signup form{display:flex;align-items:center;border-bottom:1px solid var(--ink);min-width:min(340px,84vw)}
+  .foot-signup input{flex:1;border:none;background:none;padding:8px 2px;font-size:12px;letter-spacing:.04em;outline:none}
+  .foot-signup button{background:none;border:none;cursor:pointer;font-size:16px;padding:0 6px;line-height:1}
+  .foot-logo{padding:12px 0 26px}
+  .foot-logo svg{width:100%;height:auto;display:block}
+  .foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+  .legal-links{display:flex;flex-wrap:wrap;gap:16px}
+  .legal-links a:hover{color:var(--ink)}
+
+  /* Cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,88vw);background:#fff;z-index:90;transform:translateX(100%);transition:transform .38s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .dhead{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);border-bottom:1px solid var(--line)}
+  .dhead .t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .dclose{background:none;border:none;font-size:24px;cursor:pointer;line-height:1}
+  .dbody{padding:8px var(--pad);overflow:auto;flex:1}
+  .cempty{color:var(--soft);font-size:13px;text-align:center;padding:36px 0}
+  .cline{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+  .cline .th{width:52px;height:64px;background:#eee;flex:0 0 auto;overflow:hidden}
+  .cline .cn{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .cline .cp{font-size:11px;color:var(--soft);margin-top:3px}
+  .dfoot{border-top:1px solid var(--line);padding:18px var(--pad)}
+  .dfoot .row{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+  .cta.dark{display:block;text-align:center;width:100%;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+
+  /* ---- Search overlay ---- */
+  .srch-ov{position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:120;opacity:0;pointer-events:none;transition:opacity .25s;overflow-y:auto;color:#0d0d0d}
+  .srch-ov.open{opacity:1;pointer-events:auto}
+  .srch-top{display:flex;align-items:center;gap:16px;padding:22px clamp(16px,3.4vw,40px);border-bottom:1px solid #ececec;position:sticky;top:0;background:#fff}
+  .srch-top input{flex:1;border:none;outline:none;font-family:inherit;font-size:clamp(18px,3vw,28px);letter-spacing:.02em;background:none;color:#0d0d0d}
+  .srch-top input::placeholder{color:#bbb}
+  .srch-close{background:none;border:none;font-size:26px;cursor:pointer;line-height:1;color:#0d0d0d}
+  .srch-res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:clamp(20px,3vw,36px) clamp(16px,3.4vw,40px) 60px}
+  @media(max-width:1000px){.srch-res{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:680px){.srch-res{grid-template-columns:repeat(2,1fr)}}
+  .srch-res a{display:block;color:inherit;text-decoration:none}
+  .srch-res .m{aspect-ratio:4/5;overflow:hidden;background:#ebe9e5}
+  .srch-res .m img{width:100%;height:100%;object-fit:cover;display:block}
+  .srch-res .n{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.02em;margin-top:6px}
+  .srch-res .c{font-size:10.5px;text-transform:uppercase;color:#767676;letter-spacing:.03em;margin-top:3px}
+  .srch-res .p{font-size:12px;margin-top:4px}
+  .srch-empty{padding:40px clamp(16px,3.4vw,40px);color:#767676;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <nav class="nav">
+    <div class="nav-side">
+      <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <a href="index.html" class="nav-link">Shop</a>
+      <a href="shirts.html" class="nav-link">Shirts</a>
+      <a href="shoes.html" class="nav-link">Shoes</a>
+      <a href="hoodies.html" class="nav-link">Hoodies</a>
+      <a href="collection.html" class="nav-link">Collection</a>
+      <a href="index.html" class="nav-link">The House</a>
+    </div>
+    <a href="index.html" class="brand">For Faith</a>
+    <div class="nav-side right">
+      <span class="nav-link" data-search>Search</span>
+      <span class="nav-link">Account</span>
+      <button class="iconbtn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ===== PRODUCT ===== -->
+<div class="pwrap">
+  <div class="gallery">
+    <div class="g full"><img src="images/hoodieC/hoodie_C_01.jpg" alt="For Faith Zip Hoodie — front"></div>
+    <div class="g full"><img src="images/hoodieC/hoodie_C_02.jpg" alt="For Faith Zip Hoodie — on model"></div>
+  </div>
+
+  <div class="panel">
+    <div class="crumb"><a href="index.html">Home</a> / For Faith Zip Hoodie</div>
+    <h1 class="ptitle">For Faith Zip Hoodie</h1>
+    <div class="pprice">€139,99</div>
+    <div class="pcolor">Washed Olive</div>
+
+    <div class="sizes-label">Size: <span id="sizeOut">M</span></div>
+    <div class="sizes" id="sizes">
+      <button class="size">XS</button>
+      <button class="size">S</button>
+      <button class="size sel">M</button>
+      <button class="size">L</button>
+      <button class="size">XL</button>
+      <button class="size">XXL</button>
+    </div>
+    <div class="stock">In stock</div>
+    <button class="atc" id="atc">Add to cart</button>
+
+    <div class="desc">
+      <p>A heavyweight loopback cotton zip hoodie with a boxy body, dropped shoulders and a lined hood that keeps its shape.</p>
+      <p>Pigment-dyed and washed for a faded, worn-in finish that softens further with age, finished with a two-way zip, ribbed cuffs and hem, and a split kangaroo pocket.</p>
+      <p class="note">Relaxed fit. Take your usual size, or size down for a closer fit.</p>
+    </div>
+
+    <div class="accordion">
+      <details class="acc"><summary>Shipping</summary><div class="body">Standard shipping — €5. Free express shipping on orders over €150. Orders placed before 14:00 CET ship the same day.</div></details>
+      <details class="acc"><summary>Returns</summary><div class="body">Returns accepted within 14 days of delivery. Items must be unworn, in original packaging. Register your return via our contact page and we'll email you a label.</div></details>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RELATED ===== -->
+<div class="related-head">You may also like</div>
+<div class="carousel" id="related"></div>
+
+<footer>
+  <nav class="foot-menu">
+    <a href="#">Contact</a><a href="#">Shipping &amp; Returns</a><a href="#">T&amp;C's</a><a href="#">Privacy Policy</a><a href="#">Careers</a><a href="#">Stockists</a>
+  </nav>
+  <div class="foot-signup">
+    <span>Sign up to our mailing list for exclusive access</span>
+    <form onsubmit="return false"><input type="email" placeholder="Email" aria-label="Email"><button type="submit" aria-label="Subscribe">→</button></form>
+  </div>
+  <div class="foot-logo">
+    <svg viewBox="0 0 1200 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="For Faith">
+      <text x="600" y="150" text-anchor="middle" font-family="Hanken Grotesk, Arial, sans-serif" font-weight="800" font-size="180" letter-spacing="4" fill="#0d0d0d">FOR FAITH</text>
+    </svg>
+  </div>
+  <div class="foot-legal">
+    <span>© 2026 For Faith</span>
+    <div class="legal-links"><a href="#">Refund policy</a><a href="#">Privacy policy</a><a href="#">Terms of service</a><a href="#">Shipping policy</a><a href="#">Contact information</a></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="dhead"><span class="t">Cart</span><button class="dclose" id="dclose">×</button></div>
+  <div class="dbody" id="cartBody"><p class="cempty">Your cart is empty.</p></div>
+  <div class="dfoot"><div class="row"><span>Subtotal</span><span id="subtotal">€0,00</span></div><a href="#" class="cta dark">Checkout</a></div>
+</aside>
+
+<script>
+const eur=n=>"€"+Number(n).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* Size selector */
+let size='M';
+document.getElementById('sizes').addEventListener('click',e=>{
+  const b=e.target.closest('.size');if(!b)return;
+  document.querySelectorAll('.size').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');size=b.textContent.trim();
+  document.getElementById('sizeOut').textContent=size;
+});
+
+/* Cart */
+const overlay=document.getElementById('overlay'),cart=document.getElementById('cartDrawer');
+const openCart=()=>{overlay.classList.add('open');cart.classList.add('open');document.body.style.overflow='hidden'};
+const closeCart=()=>{overlay.classList.remove('open');cart.classList.remove('open');document.body.style.overflow=''};
+overlay.onclick=closeCart;document.getElementById('dclose').onclick=closeCart;
+document.getElementById('cartBtn').onclick=openCart;
+let items=[];
+function renderCart(){
+  const body=document.getElementById('cartBody');
+  document.getElementById('cartCount').textContent=items.length;
+  if(!items.length){body.innerHTML='<p class="cempty">Your cart is empty.</p>';document.getElementById('subtotal').textContent='€0,00';return;}
+  body.innerHTML=items.map(p=>`<div class="cline"><div class="th"><img alt="" src="${p.img}"></div><div><div class="cn">${p.name}</div><div class="cp">Size ${p.size} · ${eur(p.price)}</div></div></div>`).join('');
+  document.getElementById('subtotal').textContent=eur(items.reduce((s,p)=>s+p.price,0));
+}
+document.getElementById('atc').onclick=()=>{
+  items.push({name:'FOR FAITH ZIP HOODIE',price:139.99,size,img:'images/hoodieC/hoodie_C_01.jpg'});
+  renderCart();openCart();
+};
+
+/* Related products (placeholders until real line-up arrives) */
+const REL=[
+  {name:"FOR FAITH ZIP HOODIE",color:"Grey",price:139.99,nofilter:true,href:"product-hoodie.html",img:"images/hoodieA/hoodie_A_01.jpg",img2:"images/hoodieA/hoodie_A_02.jpg"},
+  {name:"FOR FAITH PULLOVER HOODIE",color:"Black",price:139.99,nofilter:true,href:"product-hoodie-black.html",img:"images/hoodieB/hoodie_B_01.jpg",img2:"images/hoodieB/hoodie_B_02.jpg"},
+  {name:"FOR FAITH NOSTALGIA T-SHIRT",color:"White",price:139.99,nofilter:true,href:"product-tee-nostalgia.html",img:"images/shirtD/tee_D_01.jpg",img2:"images/shirtD/tee_D_02.jpg"},
+  {name:"FOR FAITH EMBLEM T-SHIRT",color:"White",price:139.99,nofilter:true,href:"product-tee-emblem.html",img:"images/shirtB/tee_B_01.jpg",img2:"images/shirtB/tee_B_02.jpg"},
+  {name:"FAITH SKATE SHOE",color:"Vintage White",price:134.99,nofilter:true,href:"product-white.html",img:"images/shoeD/shoe_D_03.jpg",img2:"images/shoeD/shoe_D_05.jpg"},
+  {name:"FOR FAITH STATE T-SHIRT",color:"Vintage White",price:139.99,nofilter:true,href:"product-tee.html",img:"images/shirtA/tee_A_02.jpg",img2:"images/shirtA/tee_A_01.jpg"},
+  {name:"FAITH SKATE SHOE",color:"Washed Olive",price:134.99,nofilter:true,href:"product.html",img:"images/shoeA/shoe_A_01.jpg",img2:"images/shoeA/shoe_A_05.jpg"},
+  {name:"FAITH SKATE SHOE",color:"Vintage Green",price:144.99,nofilter:true,href:"product-green.html",img:"images/shoeB/shoe_B_01.jpg",img2:"images/shoeB/shoe_B_05.jpg"},
+  {name:"FAITH SKATE SHOE",color:"Oxblood",price:134.99,nofilter:true,href:"product-oxblood.html",img:"images/shoeC/shoe_C_03.jpg",img2:"images/shoeC/shoe_C_04.jpg"}
+];
+document.getElementById('related').innerHTML=REL.map(p=>`
+  <a class="card" href="${p.href||'index.html'}">
+    <div class="media${p.nofilter?'':' duo'}">
+      <img class="base" alt="${p.name}" src="${p.img}" onerror="this.style.display='none'">
+      <img class="swap" alt="" src="${p.img2}" onerror="this.style.display='none'">
+    </div>
+    <div class="info">
+      <div class="toprow"><span class="name">${p.name}</span><span class="price">${eur(p.price)}</span></div>
+      <div class="color">${p.color}</div>
+    </div>
+  </a>`).join('');
+</script>
+
+<div class="srch-ov" id="srchOv">
+  <div class="srch-top">
+    <input type="search" id="srchInput" placeholder="Search products" aria-label="Search products" autocomplete="off">
+    <button class="srch-close" id="srchClose" aria-label="Close search">&times;</button>
+  </div>
+  <div class="srch-res" id="srchRes"></div>
+</div>
+<script>
+(function(){
+  const CATALOG=[
+    {n:"Faith Skate Shoe",c:"Vintage Black",p:134.99,h:"product.html",i:"images/shoeA/shoe_A_01.jpg",k:"shoe sneaker skate footwear black"},
+    {n:"Faith Skate Shoe",c:"Vintage Green",p:144.99,h:"product-green.html",i:"images/shoeB/shoe_B_01.jpg",k:"shoe sneaker skate footwear green"},
+    {n:"Faith Skate Shoe",c:"Oxblood",p:134.99,h:"product-oxblood.html",i:"images/shoeC/shoe_C_03.jpg",k:"shoe sneaker skate footwear red burgundy oxblood"},
+    {n:"Faith Skate Shoe",c:"Vintage White",p:134.99,h:"product-white.html",i:"images/shoeD/shoe_D_03.jpg",k:"shoe sneaker skate footwear white cream"},
+    {n:"For Faith State T-Shirt",c:"Vintage White",p:49.99,h:"product-tee.html",i:"images/shirtA/tee_A_02.jpg",k:"tee tshirt t-shirt shirt top white"},
+    {n:"For Faith Emblem T-Shirt",c:"White",p:49.99,h:"product-tee-emblem.html",i:"images/shirtB/tee_B_01.jpg",k:"tee tshirt t-shirt shirt top white emblem"},
+    {n:"For Faith Essential T-Shirt",c:"Vintage Black",p:49.99,h:"product-tee-essential.html",i:"images/shirtC/tee_C_01.jpg",k:"tee tshirt t-shirt shirt top black essential"},
+    {n:"For Faith Nostalgia T-Shirt",c:"White",p:49.99,h:"product-tee-nostalgia.html",i:"images/shirtD/tee_D_01.jpg",k:"tee tshirt t-shirt shirt top white nostalgia 1991 print"},
+    {n:"For Faith Zip Hoodie",c:"Grey",p:139.99,h:"product-hoodie.html",i:"images/hoodieC/hoodie_C_01.jpg",k:"hoodie hooded sweatshirt zip grey jumper"},
+    {n:"For Faith Pullover Hoodie",c:"Black",p:99.99,h:"product-hoodie-black.html",i:"images/hoodieB/hoodie_B_01.jpg",k:"hoodie hooded sweatshirt pullover black jumper"},
+    {n:"For Faith Zip Hoodie",c:"Washed Olive",p:139.99,h:"product-hoodie-olive.html",i:"images/hoodieC/hoodie_C_01.jpg",k:"hoodie hooded sweatshirt zip olive green khaki taupe jumper"}
+  ];
+  const eur=n=>"\u20ac"+Number(n).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const ov=document.getElementById('srchOv'), input=document.getElementById('srchInput'), res=document.getElementById('srchRes');
+  function render(q){
+    q=(q||'').trim().toLowerCase();
+    const list = q ? CATALOG.filter(p=>(p.n+' '+p.c+' '+p.k).toLowerCase().includes(q)) : CATALOG;
+    if(!list.length){ res.innerHTML='<p class="srch-empty">No products match \u201c'+q+'\u201d.</p>'; return; }
+    res.innerHTML=list.map(p=>'<a href="'+p.h+'"><div class="m"><img src="'+p.i+'" alt="'+p.n+'"></div><div class="n">'+p.n+'</div><div class="c">'+p.c+'</div><div class="p">'+eur(p.p)+'</div></a>').join('');
+  }
+  function open(){ ov.classList.add('open'); document.body.style.overflow='hidden'; render(''); setTimeout(()=>input.focus(),60); }
+  function close(){ ov.classList.remove('open'); document.body.style.overflow=''; input.value=''; }
+  document.querySelectorAll('[data-search]').forEach(el=>{ el.style.cursor='pointer'; el.addEventListener('click',e=>{e.preventDefault();open();}); });
+  document.getElementById('srchClose').addEventListener('click',close);
+  input.addEventListener('input',e=>render(e.target.value));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ov.classList.contains('open')) close(); });
+})();
+</script>
+
+</body>
+</html>
