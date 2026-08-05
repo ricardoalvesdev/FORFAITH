@@ -124,6 +124,19 @@
   .mega a{display:block;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:7px 0;color:#0d0d0d}
   .mega a:hover{opacity:.6}
   @media(max-width:900px){.mega{display:none}}
+
+  /* Icon nav */
+  .icon-btn{background:none;border:none;padding:6px;cursor:pointer;color:inherit;display:inline-flex;align-items:center;justify-content:center;position:relative}
+  .icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .icon-btn:hover{opacity:.6}
+  .cart-count{position:absolute;top:-2px;right:-4px;font-size:9px;line-height:1;font-weight:700;letter-spacing:0}
+  .menu-btn{background:none;border:none;padding:6px;cursor:pointer;color:inherit;display:inline-flex;align-items:center}
+  .menu-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;display:block}
+  .menu-btn:hover{opacity:.6}
+
+  .mega-list{display:flex;flex-direction:column;gap:2px;max-width:320px}
+  .mega-list a{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:9px 0}
+  .mega-list a:hover{opacity:.55}
 </style>
 </head>
 <body>
@@ -131,24 +144,24 @@
 <div id="topbar">
   <nav class="nav">
     <div class="nav-side">
-      <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button class="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg></button>
       <div class="nav-link has-mega"><a href="collection.html">Shop</a>
-        <div class="mega"><div class="mega-cols">
-          <div><h5>Footwear</h5><a href="product.html">Skate Shoe — Vintage Black</a><a href="product-green.html">Skate Shoe — Vintage Green</a><a href="product-oxblood.html">Skate Shoe — Oxblood</a><a href="product-white.html">Skate Shoe — Vintage White</a><a href="shoes.html">All Footwear</a></div>
-          <div><h5>T-Shirts</h5><a href="product-tee.html">State T-Shirt</a><a href="product-tee-emblem.html">Emblem T-Shirt</a><a href="product-tee-essential.html">Essential T-Shirt</a><a href="product-tee-nostalgia.html">Nostalgia T-Shirt</a><a href="shirts.html">All T-Shirts</a></div>
-          <div><h5>Hoodies</h5><a href="product-hoodie.html">Zip Hoodie — Grey</a><a href="product-hoodie-black.html">Pullover Hoodie — Black</a><a href="product-hoodie-olive.html">Zip Hoodie — Washed Olive</a><a href="hoodies.html">All Hoodies</a></div>
-          <div><h5>Collections</h5><a href="collection.html">Core Collection</a><a href="shoes.html">Shoes</a><a href="shirts.html">Shirts</a><a href="about.html">The House</a></div>
+        <div class="mega"><div class="mega-list">
+          <a href="shoes.html">Footwear</a>
+          <a href="shirts.html">T-Shirts</a>
+          <a href="hoodies.html">Hoodies</a>
+          <a href="collection.html">Accessories</a>
+          <a href="collection.html">SS26</a>
         </div></div>
       </div>
-      <a href="collection.html" class="nav-link">Collection</a>
 
       <a href="about.html" class="nav-link">The House</a>
     </div>
     <a href="index.html" class="brand">For Faith</a>
     <div class="nav-side right">
-      <span class="nav-link" data-search>Search</span>
-      <span class="nav-link">Account</span>
-      <button class="iconbtn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+      <button class="icon-btn" data-search aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" id="cartCount">0</span></button>
     </div>
   </nav>
 </div>
