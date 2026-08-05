@@ -293,6 +293,8 @@ document.getElementById('atc').onclick=()=>{
 
 /* Related products (placeholders until real line-up arrives) */
 const REL=[
+  {name:"FAITH CREW SOCKS",color:"White",price:19.99,nofilter:true,href:"product-acc-socks-white.html",img:"images/accessoryC/acc_C_01.jpg",img2:"images/accessoryC/acc_C_01.jpg"},
+  {name:"FAITH CREW SOCKS",color:"Black",price:19.99,nofilter:true,href:"product-acc-socks-black.html",img:"images/accessoryD/acc_D_01.jpg",img2:"images/accessoryD/acc_D_01.jpg"},
   {name:"14KT GOLD COIN PENDANT",color:"14Kt Gold",price:1200.00,nofilter:true,href:"product-acc-coin.html",img:"images/accessoryB/acc_B_01.jpg",img2:"images/accessoryB/acc_B_02.jpg"},
   {name:"FOR FAITH DOVE PENDANT",color:"14Kt Gold",price:1200.00,nofilter:true,href:"product-acc-dove.html",img:"images/accessoryA/acc_A_01.jpg",img2:"images/accessoryA/acc_A_02.jpg"},
   {name:"FOR FAITH ZIP HOODIE",color:"Washed Olive",price:139.99,nofilter:true,href:"product-hoodie-olive.html",img:"images/hoodieC/hoodie_C_01.jpg",img2:"images/hoodieC/hoodie_C_02.jpg"},
@@ -341,7 +343,9 @@ document.getElementById('related').innerHTML=REL.map(p=>`
     {n:"For Faith Pullover Hoodie",c:"Black",p:99.99,h:"product-hoodie-black.html",i:"images/hoodieB/hoodie_B_01.jpg",k:"hoodie hooded sweatshirt pullover black jumper"},
     {n:"For Faith Zip Hoodie",c:"Washed Olive",p:139.99,h:"product-hoodie-olive.html",i:"images/hoodieC/hoodie_C_01.jpg",k:"hoodie hooded sweatshirt zip olive green khaki taupe jumper"},
     {n:"14Kt Gold Coin Pendant",c:"14Kt Gold",p:1200.00,h:"product-acc-coin.html",i:"images/accessoryB/acc_B_01.jpg",k:"accessory pendant necklace chain gold coin medallion jewellery jewelry"},
-    {n:"For Faith Dove Pendant",c:"14Kt Gold",p:1200.00,h:"product-acc-dove.html",i:"images/accessoryA/acc_A_01.jpg",k:"accessory pendant necklace gold dove bird charm jewellery jewelry"}
+    {n:"For Faith Dove Pendant",c:"14Kt Gold",p:1200.00,h:"product-acc-dove.html",i:"images/accessoryA/acc_A_01.jpg",k:"accessory pendant necklace gold dove bird charm jewellery jewelry"},
+    {n:"Faith Crew Socks",c:"White",p:19.99,h:"product-acc-socks-white.html",i:"images/accessoryC/acc_C_01.jpg",k:"accessory socks sock crew ribbed cotton white"},
+    {n:"Faith Crew Socks",c:"Black",p:19.99,h:"product-acc-socks-black.html",i:"images/accessoryD/acc_D_01.jpg",k:"accessory socks sock crew ribbed cotton black"}
   ];
   const eur=n=>"\u20ac"+Number(n).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
   const ov=document.getElementById('srchOv'), input=document.getElementById('srchInput'), res=document.getElementById('srchRes');
