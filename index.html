@@ -132,6 +132,7 @@
   .overlay.open{opacity:1;pointer-events:auto}
   .drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,88vw);background:#fff;z-index:90;transform:translateX(100%);transition:transform .38s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
   .drawer.left{left:0;right:auto;transform:translateX(-100%)}
+  .drawer.left.open{transform:none}
   .drawer.open{transform:none}
   .dhead{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);border-bottom:1px solid var(--line)}
   .dhead .t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
@@ -227,10 +228,10 @@
 
 <!-- BANNER — simple bottom-left label -->
 <section class="banner">
-  <div class="ph"><img alt="For Faith Sake Shoe" src="images/banner-skate.jpg" data-fb="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=2000&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div>
+  <div class="ph"><img alt="For Faith Skate Shoe" src="images/banner-skate.jpg" data-fb="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=2000&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div>
   <div class="overlay-copy">
-    <h2>For Faith Sake Shoe</h2>
-    <a href="collection.html" class="viewlink">view collection</a>
+    <h2>For Faith Skate Shoe</h2>
+    <a href="shoes.html" class="viewlink">view collection</a>
   </div>
 </section>
 
@@ -240,8 +241,8 @@
 <!-- CATEGORY TILES -->
 <section>
   <div class="tiles two plain">
-    <a class="tile" href="shoes.html"><div class="ph bottom"><img alt="Shoes" src="images/shoes_cover.jpg" data-fb="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=1400&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div><span class="chip">Shoes</span></a>
     <a class="tile" href="hoodies.html"><div class="ph"><img alt="Hoodies" src="images/hoodies_cover.jpg" data-fb="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1400&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div><span class="chip">Hoodies</span></a>
+    <a class="tile" href="shirts.html"><div class="ph"><img alt="Shirts" src="images/shirts_cover.webp" data-fb="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=1400&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div><span class="chip">Shirts</span></a>
   </div>
 </section>
 
@@ -251,14 +252,6 @@
   <div class="overlay-copy">
     <h2>Spring/Summer &rsquo;26</h2>
     <a href="collection.html" class="viewlink">view collection</a>
-  </div>
-</section>
-
-<!-- WIDE TILES -->
-<section>
-  <div class="tiles two plain">
-    <a class="tile" href="shirts.html"><div class="ph"><img alt="Shirts" src="images/shirts_cover.webp" data-fb="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=1400&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div><span class="chip">Shirts</span></a>
-    <a class="tile" href="accessories.html"><div class="ph"><img alt="Accessories" src="images/accessories_cover.jpg" data-fb="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=1400&q=80&auto=format&fit=crop" onerror="imgErr(this)"></div><span class="chip">Accessories</span></a>
   </div>
 </section>
 
