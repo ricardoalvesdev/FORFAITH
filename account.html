@@ -223,6 +223,12 @@
   .acct .aux a{border-bottom:1px solid var(--line)}
   .acct .aux a:hover{color:var(--ink);border-bottom-color:var(--ink)}
   .acct .note{margin-top:26px;font-size:11px;line-height:1.6;color:var(--soft);text-align:center}
+  /* Mobile: split the icons 2 left / 2 right */
+  .srch-mob{display:none}
+  @media(max-width:900px){
+    .srch-mob{display:inline-flex}
+    .nav-side.right .icon-btn[data-search]{display:none}
+  }
 </style>
 </head>
 <body class="article">
@@ -231,6 +237,7 @@
   <nav class="nav">
     <div class="nav-side">
       <button class="menu-btn" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg></button>
+      <button class="icon-btn srch-mob" data-search aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
       <div class="nav-link has-mega"><a href="collection.html">Shop</a>
         <div class="mega"><div class="mega-list">
           <a href="shoes.html">Footwear</a>
