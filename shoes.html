@@ -39,8 +39,6 @@
   .cover{position:relative;height:72vh;min-height:420px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff}
   .cover .ph{position:absolute;inset:0}
   .cover .ph.bottom img{object-position:bottom}
-  /* Shoes header: pull the crop down so the footwear stays in frame */
-  .cover .ph img{object-position:50% 78%}
   .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,.12) 55%)}
   .cover .c{position:relative;z-index:2;padding:0 var(--pad) clamp(28px,5vw,56px)}
   .cover h1{font-size:clamp(24px,2.2vw,32px);letter-spacing:.04em;text-transform:uppercase;font-weight:700}
@@ -197,7 +195,7 @@
 </div>
 
 <section class="cover">
-  <div class="ph"><img src="images/shoes_header.jpg" alt="For Faith shoes"></div>
+  <div class="ph bottom"><img src="images/shoes_cover.jpg" alt="For Faith shoes"></div>
   <div class="c">
     <h1>Shoes</h1>
     <p>Low-profile silhouettes. Made in limited runs.</p>
