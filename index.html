@@ -270,7 +270,7 @@
 
 <footer>
   <nav class="foot-menu">
-    <a href="#">Contact</a><a href="#">Shipping &amp; Returns</a><a href="#">T&amp;C's</a><a href="#">Privacy Policy</a><a href="#">Careers</a><a href="#">Stockists</a>
+    <a href="#">Contact</a><a href="#">Shipping &amp; Returns</a><a href="#">Refunds</a><a href="#">Careers</a><a href="#">Stockists</a>
   </nav>
   <div class="foot-signup">
     <span>Sign up to our mailing list for exclusive access</span>
@@ -285,7 +285,7 @@
   </div>
   <div class="foot-legal">
     <span>© 2026 For Faith</span>
-    <div class="legal-links"><a href="#">Refund policy</a><a href="#">Privacy policy</a><a href="#">Terms of service</a><a href="#">Shipping policy</a><a href="#">Contact information</a></div>
+    <div class="legal-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
   </div>
 </footer>
 
@@ -357,12 +357,23 @@ function cardHTML(p,i){
 }
 /* Top row: shoes and shirts interleaved */
 const rowA=(()=>{
-  const shoes=[],shirts=[];
-  PRODUCTS.forEach((p,i)=>(/SHOE/i.test(p.name)?shoes:shirts).push({p,i}));
-  const out=[];
-  for(let n=0;n<Math.max(shoes.length,shirts.length);n++){
-    if(shoes[n])out.push(shoes[n]);
-    if(shirts[n])out.push(shirts[n]);
+  /* Scatter across every category instead of a strict shoe/shirt alternation.
+     Deterministic, so the order is the same on every load. */
+  const cat=p=>/SKATE SHOE/i.test(p.name)?'shoe'
+             :/HOODIE/i.test(p.name)?'hoodie'
+             :/T-SHIRT/i.test(p.name)?'shirt'
+             :'acc';
+  const bins={shoe:[],shirt:[],hoodie:[],acc:[]};
+  PRODUCTS.forEach((p,i)=>bins[cat(p)].push({p,i}));
+  const pattern=['shoe','shirt','hoodie','shoe','acc','shirt','shoe','hoodie','shirt','acc'];
+  const out=[]; let k=0;
+  while(out.length < PRODUCTS.length){
+    const want=pattern[k++ % pattern.length];
+    if(bins[want].length){ out.push(bins[want].shift()); continue; }
+    /* that bin is spent - take from whichever still has the most left */
+    const fallback=Object.keys(bins).sort((a,b)=>bins[b].length-bins[a].length)[0];
+    if(!bins[fallback].length) break;
+    out.push(bins[fallback].shift());
   }
   return out;
 })();
