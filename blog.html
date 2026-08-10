@@ -305,7 +305,8 @@
   const ov=document.getElementById('srchOv'), input=document.getElementById('srchInput'), res=document.getElementById('srchRes');
   function render(q){
     q=(q||'').trim().toLowerCase();
-    const list = q ? CATALOG.filter(p=>(p.n+' '+p.c+' '+p.k).toLowerCase().includes(q)) : CATALOG;
+    if(!q){ res.innerHTML=''; return; }          /* empty bar -> no results shown */
+    const list = CATALOG.filter(p=>(p.n+' '+p.c+' '+p.k).toLowerCase().includes(q));
     if(!list.length){ res.innerHTML='<p class="srch-empty">No products match \u201c'+q+'\u201d.</p>'; return; }
     res.innerHTML=list.map(p=>'<a href="'+p.h+'"><div class="m"><img src="'+p.i+'" alt="'+p.n+'"></div><div class="n">'+p.n+'</div><div class="c">'+p.c+'</div><div class="p">'+eur(p.p)+'</div></a>').join('');
   }
