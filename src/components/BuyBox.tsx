@@ -36,7 +36,7 @@ export function BuyBox({ p, colours }: { p: Product; colours: Product[] }) {
 
       <div className="mt-8 flex items-center justify-between">
         <p className={`cap ${nudge && !size ? "text-[#b3261e]" : "text-muted"}`}>{nudge && !size ? `Choose a ${p.sizeLabel === "Size" ? "size" : p.sizeLabel.toLowerCase()}` : p.sizeLabel}</p>
-        <Link href={p.sizeLabel === "Chain length" ? "/jewellery#lengths" : "/help#sizing"} className="cap link-u text-muted">{p.sizeLabel === "Chain length" ? "Length guide" : "Size guide"}</Link>
+        <Link href="/help#sizing" className="cap link-u text-muted">Size guide</Link>
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6" role="radiogroup" aria-label={p.sizeLabel}>
         {p.sizes.map((s) => (
@@ -71,7 +71,7 @@ export function BuyBox({ p, colours }: { p: Product; colours: Product[] }) {
           Add to cart
         </button>
       )}
-      <p className="cap mt-4 text-center text-muted">{p.comingSoon ? "Solid 14kt gold · Hallmarked in Portugal" : "In stock · Ships within 1–2 working days"}</p>
+      <p className="cap mt-4 text-center text-muted">{p.comingSoon ? "Made in Portugal" : "In stock · Ships within 1–2 working days"}</p>
     </div>
   );
 }

@@ -9,7 +9,6 @@ export const MENU: [string, string][] = [
   ["/shop", "Shop all"],
   ["/shop?c=tees", "T-shirts"],
   ["/shop?c=hoodies", "Hoodies"],
-  ["/jewellery", "Jewellery"],
   ["/shop?c=accessories", "Accessories"],
   ["/house", "The House"],
   ["/ambassador", "For Faith Ambassador"],

@@ -34,7 +34,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
         <nav aria-label="Categories" className="no-scrollbar -mx-4 flex gap-6 overflow-x-auto border-b border-line px-4 py-4 sm:mx-0 sm:px-0">
           <Link href="/shop" className={`cap shrink-0 ${!cat ? "link-u" : "text-muted hover:text-ink"}`}>All</Link>
           {CATEGORIES.map((x) => (
-            <Link key={x.id} href={x.id === "jewellery" ? "/jewellery" : `/shop?c=${x.id}`} className={`cap shrink-0 ${cat?.id === x.id ? "link-u" : "text-muted hover:text-ink"}`}>{x.label}</Link>
+            <Link key={x.id} href={`/shop?c=${x.id}`} className={`cap shrink-0 ${cat?.id === x.id ? "link-u" : "text-muted hover:text-ink"}`}>{x.label}</Link>
           ))}
           <span className="cap ml-auto shrink-0 text-muted">{items.length} {items.length === 1 ? "product" : "products"}</span>
         </nav>

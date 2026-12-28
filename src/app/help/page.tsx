@@ -18,7 +18,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Returns",
     body: (
       <>
-        <p>Returns are accepted within 14 days of delivery. Items must be unworn and in the original packaging. Engraved jewellery cannot be returned.</p>
+        <p>Returns are accepted within 14 days of delivery. Items must be unworn and in the original packaging.</p>
         <p>Register your return by email and we will send you a label. Refunds go back to your original payment method within 5 working days of the return arriving.</p>
       </>
     ),
@@ -29,8 +29,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p><strong className="font-medium text-ink">T-shirts and hoodies</strong> are cut boxy and slightly oversized. Take your usual size, or size down for a closer fit.</p>
-        <p><strong className="font-medium text-ink">Rings</strong> use EU sizes, which are the inside circumference in millimetres. Wrap a strip of paper around the finger you want to wear it on, mark where it meets, and measure: 54 mm is a size 54. Between sizes, go up.</p>
-        <p><strong className="font-medium text-ink">Chains</strong> come in 45, 50 and 55 cm. See the length guide on the jewellery page.</p>
+        <p><strong className="font-medium text-ink">Socks</strong> come in S (EU 36–39), M (40–43) and L (44–47).</p>
       </>
     ),
   },

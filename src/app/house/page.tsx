@@ -17,7 +17,7 @@ export default function HousePage() {
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-20 text-center sm:pt-28">
         <p className="cap text-muted">The House</p>
         <h1 className="heading mt-5 text-3xl sm:text-5xl">For those who believe</h1>
-        <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-ink-2">For Faith makes clothes and gold for people who carry their faith quietly and wear it every day. We make a few things well, and we build slowly from there.</p>
+        <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-ink-2">For Faith makes clothes for people who carry their faith quietly and wear it every day. We make a few things well, and we build slowly from there.</p>
       </section>
 
       <div className="mx-auto grid max-w-[1600px] gap-3 px-4 sm:px-6 md:grid-cols-[1.3fr_1fr]">
@@ -46,7 +46,7 @@ export default function HousePage() {
         <Reveal className="max-w-md md:px-8">
           <p className="cap text-muted">Made in Portugal</p>
           <h2 className="heading mt-4 text-2xl sm:text-3xl">Close to home, by hand</h2>
-          <p className="mt-5 leading-relaxed text-ink-2">We design in our studio and make everything within a few hours of it. That means we know the people who sew our hoodies and finish our gold, and we can visit them on a Tuesday.</p>
+          <p className="mt-5 leading-relaxed text-ink-2">We design in our studio and make everything within a few hours of it. That means we know the people who sew our hoodies, and we can visit them on a Tuesday.</p>
           <p className="verse mt-8 text-xl leading-snug">“Whatsoever ye do, do it heartily, as to the Lord.”</p>
           <p className="cap mt-2 text-muted">Colossians 3:23</p>
           <Link href="/shop" className="btn mt-10">Shop the collection</Link>

@@ -24,7 +24,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
   return (
     <>
       <div className="mx-auto max-w-[1600px] px-4 pt-4 sm:px-6">
-        <p className="cap text-muted"><Link href="/" className="hover:text-ink">Home</Link> / <Link href={p.category === "jewellery" ? "/jewellery" : `/shop?c=${p.category}`} className="hover:text-ink">{p.category}</Link> / <span className="text-ink">{p.title}</span></p>
+        <p className="cap text-muted"><Link href="/" className="hover:text-ink">Home</Link> / <Link href={`/shop?c=${p.category}`} className="hover:text-ink">{p.category}</Link> / <span className="text-ink">{p.title}</span></p>
       </div>
 
       <div className="mx-auto grid max-w-[1600px] gap-8 px-4 pt-4 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
             {[
               ["Free express", "over €150"],
               ["14-day", "returns"],
-              [p.category === "jewellery" ? "Gift box" : "Made in", p.category === "jewellery" ? "included" : "Portugal"],
+              ["Made in", "Portugal"],
             ].map(([a, b]) => (
               <li key={a} className="rounded-[4px] bg-paper-2 px-2 py-3">
                 <p className="cap text-[0.62rem]">{a}</p>
@@ -69,7 +69,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
             <summary className="cap flex cursor-pointer list-none items-center justify-between py-4">Shipping &amp; returns <span className="transition group-open:rotate-45">+</span></summary>
             <div className="space-y-2 pb-5 text-ink-2">
               <p>Standard shipping €5. Free express shipping on orders over €150. Orders placed before 14:00 CET ship the same day.</p>
-              <p>Returns accepted within 14 days of delivery, unworn and in the original packaging. {p.category === "jewellery" && "Engraved pieces cannot be returned."}</p>
+              <p>Returns accepted within 14 days of delivery, unworn and in the original packaging.</p>
             </div>
           </details>
         </div>

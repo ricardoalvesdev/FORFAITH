@@ -1,4 +1,4 @@
-export type Category = "tees" | "hoodies" | "jewellery" | "accessories";
+export type Category = "tees" | "hoodies" | "accessories";
 
 export type Product = {
   slug: string;
@@ -26,19 +26,15 @@ export type Product = {
 export const CATEGORIES: { id: Category; label: string }[] = [
   { id: "tees", label: "T-shirts" },
   { id: "hoodies", label: "Hoodies" },
-  { id: "jewellery", label: "Jewellery" },
   { id: "accessories", label: "Accessories" },
 ];
 
 const APPAREL = ["XS", "S", "M", "L", "XL", "XXL"];
-const CHAIN = ["45 cm", "50 cm", "55 cm"];
-const RING = ["48", "50", "52", "54", "56", "58", "60", "62", "64"];
 const SOCKS = ["S / 36–39", "M / 40–43", "L / 44–47"];
 
 // Verses are quoted from the King James Version (public domain).
 const TEE_DETAILS = ["Heavyweight 260 gsm cotton jersey", "Boxy fit, dropped shoulder", "Enzyme-washed for a soft hand", "Made in Portugal"];
 const HOODIE_DETAILS = ["Brushed-back 450 gsm cotton fleece", "Relaxed fit, double-layer hood", "Rib cuffs and hem", "Made in Portugal"];
-const goldDetails = (chain: string) => ["Solid 14kt yellow gold", `${chain} chain with lobster clasp`, "Hallmarked", "Gift box included"];
 
 export const PRODUCTS: Product[] = [
   {
@@ -82,25 +78,6 @@ export const PRODUCTS: Product[] = [
     images: ["/images/hoodieB/hoodie_B_01.jpg", "/images/hoodieB/hoodie_B_02.jpg"],
     description: "A clean black pullover hoodie. Nothing loud, everything considered.",
     details: HOODIE_DETAILS, verse: { text: "I can do all things through Christ which strengtheneth me.", ref: "Philippians 4:13" },
-  },
-  {
-    slug: "for-faith-dove-pendant", family: "dove-pendant", title: "For Faith Dove Pendant", colour: "14kt Gold", swatch: "#d4b06a", category: "jewellery", price: 36000, sizeLabel: "Chain length", sizes: CHAIN, isNew: true,
-    images: ["/images/accessoryA/dove-krea-01.jpg", "/images/accessoryA/dove-krea-02.jpg"],
-    description: "A dove in flight, carrying a single set stone in its beak. Hand-finished in solid 14kt gold, with engraved feathers that catch the light.",
-    details: goldDetails("Rope"), verse: { text: "And he saw the Spirit of God descending like a dove.", ref: "Matthew 3:16" },
-  },
-  {
-    slug: "for-faith-cross-coin-pendant", family: "cross-coin-pendant", title: "For Faith Cross Coin Pendant", colour: "14kt Gold", swatch: "#d4b06a", category: "jewellery", price: 36000, sizeLabel: "Chain length", sizes: CHAIN, isNew: true, comingSoon: true,
-    images: ["/images/cross/cross-coin-close.jpg", "/images/cross/cross-coin-pendant-01.jpg"],
-    description: "A hand-hammered coin with a raised cross on a fine matte field. On the back, a small FOR FAITH mark and the words LUKE 9:23.",
-    details: goldDetails("Wheat"), verse: { text: "If any man will come after me, let him deny himself, and take up his cross daily, and follow me.", ref: "Luke 9:23" },
-  },
-  {
-    slug: "for-faith-cross-signet-ring", family: "cross-signet-ring", title: "For Faith Cross Signet Ring", colour: "14kt Gold", swatch: "#d4b06a", category: "jewellery", price: 26700, sizeLabel: "Ring size", sizes: RING, isNew: true, comingSoon: true,
-    images: ["/images/ring/cross-ring-01.jpg", "/images/ring/cross-ring-02.jpg"],
-    description: "The cross coin, made to be worn on the hand. A solid signet with the same hammered rim and raised cross, polished band and a matte face that softens with wear.",
-    details: ["Solid 14kt yellow gold", "Signet face 14 mm", "Hallmarked", "Gift box included"],
-    verse: { text: "Set me as a seal upon thine heart, as a seal upon thine arm.", ref: "Song of Solomon 8:6" },
   },
   {
     slug: "faith-crew-socks-white", family: "crew-socks", title: "Faith Crew Socks", colour: "White", swatch: "#ffffff", category: "accessories", price: 1999, sizeLabel: "Size", sizes: SOCKS,
