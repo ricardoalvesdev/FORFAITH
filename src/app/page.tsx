@@ -49,14 +49,14 @@ export default function Home() {
       {/* Two feature tiles */}
       <section className="mx-auto mt-20 grid max-w-[1600px] gap-3 px-4 sm:mt-28 sm:px-6 md:grid-cols-2">
         <Link href="/shop?c=hoodies" className="group relative block aspect-[4/5] overflow-hidden bg-paper-2 md:aspect-auto md:h-[min(85vh,900px)]">
-          <Image src="/images/editorial/hoodies-arms-film.jpg" alt="Woman laughing in the rain by a lake, hood up and arms open, in an olive zip hoodie" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 92%" }} className="img-zoom object-cover" />
+          <Image src="/images/editorial/hoodies-open-arms-film.jpg" quality={90} alt="Woman laughing in the rain by the river, arms open, a grey zip hoodie over her shoulders" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 45%" }} className="img-zoom object-cover" />
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/50 to-transparent px-4 pb-10 pt-24 text-white">
-            <h2 className="heading text-xl">Hoodies &amp; fleece</h2>
+            <h2 className="heading text-xl">Hoodies</h2>
             <span className="cap link-u">Shop hoodies</span>
           </div>
         </Link>
         <Link href="/shop?c=tees" className="group relative block aspect-[4/5] overflow-hidden bg-paper-2 md:aspect-auto md:h-[min(85vh,900px)]">
-          <Image src="/images/editorial/tees-back-closeup.jpg" alt="Close-up of the black For Faith T-shirt from behind, in daylight" fill sizes="(min-width:768px) 50vw, 100vw" className="img-zoom object-cover" />
+          <Image src="/images/editorial/tees-stone-wall.jpg" quality={90} alt="Man seen from behind against a sunlit stone wall, head bowed, in the black For Faith T-shirt" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 100%" }} className="img-zoom object-cover" />
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/50 to-transparent px-4 pb-10 pt-24 text-white">
             <h2 className="heading text-xl">T-shirts</h2>
             <span className="cap link-u">Shop T-shirts</span>
@@ -71,7 +71,7 @@ export default function Home() {
           <p className="mono mt-4 text-ink-2">One word. Three colours.</p>
         </div>
         <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
-          {caps.map((p) => <ProductCard key={p.slug} p={p} centred sizes="(min-width:640px) 33vw, 72vw" />)}
+          {caps.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 33vw, 72vw" />)}
         </div>
       </Reveal>
 
