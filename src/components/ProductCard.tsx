@@ -1,20 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SpinVideo } from "./SpinVideo";
 import { colourways, eur, type Product } from "@/lib/products";
 
-export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, 50vw" }: { p: Product; sizes?: string }) {
+/** `spinning` shows the turntable video, for products that have one, in place of the first photo. */
+export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, 50vw", spinning = false }: { p: Product; sizes?: string; spinning?: boolean }) {
   const others = colourways(p);
   return (
     <Link href={`/p/${p.slug}`} className="group block">
       <div className="relative aspect-[4/5] overflow-hidden bg-paper-2">
-        <Image
+        {spinning && p.spin ? <SpinVideo src={p.spin.card} still={p.spin.still} label={`${p.title}, ${p.colour}`} synced /> : <Image
           src={p.images[0]}
           alt={`${p.title}, ${p.colour}`}
           fill
           sizes={sizes}
           style={p.zoom ? { scale: p.zoom } : undefined}
           className={`object-cover transition duration-500 ${p.images[1] ? "group-hover:opacity-0" : "group-hover:scale-[1.03]"}`}
-        />
+        />}
         {p.images[1] && <Image src={p.images[1]} alt="" fill sizes={sizes} className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />}
         {(p.isNew || p.comingSoon) && (
           <span className={`cap absolute left-3 top-3 text-[0.62rem] ${p.comingSoon ? "bg-white px-2 py-1" : ""}`}>{p.comingSoon ? "Coming soon" : "New"}</span>

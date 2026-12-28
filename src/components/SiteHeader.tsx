@@ -20,16 +20,26 @@ export function SiteHeader() {
   const { count, ready, setOpen: openCart } = useCart();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [heroLogoGone, setHeroLogoGone] = useState(false);
   // Pages with a full-bleed photo on top start with a see-through header.
   const overHero = pathname === "/";
   const overlay = overHero && !scrolled && !menu;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      // The homepage has a big logo of its own: the small one waits until that has slipped under this bar.
+      const big = document.getElementById("hero-logo");
+      setHeroLogoGone(!big || big.getBoundingClientRect().bottom < 56);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- close the menu after navigating
   useEffect(() => setMenu(false), [pathname]);
   useEffect(() => {
@@ -57,7 +67,7 @@ export function SiteHeader() {
             <Link href="/shop" className="cap hidden sm:inline">Shop</Link>
             <Link href="/house" className="cap hidden md:inline">The House</Link>
           </div>
-          <Link href="/" className="wordmark text-[15px] min-[900px]:text-[18px]" aria-label="For Faith home">For Faith</Link>
+          <Link href="/" className={`wordmark text-[15px] min-[900px]:text-[18px] ${overHero && !heroLogoGone ? "invisible opacity-0" : "transition-opacity duration-300"}`} aria-label="For Faith home">For Faith</Link>
           <div className="flex items-center justify-end gap-5">
             <button type="button" onClick={() => openCart(true)} className="cap flex items-center gap-1.5" aria-label={`Open cart${ready && count ? `, ${count} items` : ""}`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>

@@ -13,6 +13,8 @@ export type Product = {
   sizeLabel: string;
   sizes: string[];
   images: string[];
+  /** A silent turntable video, shown on the product page after the first photo. `card` is a lighter copy for product cards. */
+  spin?: { src: string; card: string; still: string };
   description: string;
   details: string[];
   verse: { text: string; ref: string };
@@ -89,18 +91,21 @@ export const PRODUCTS: Product[] = [
   {
     slug: "faith-cap-beige", family: "faith-cap", title: "Faith Cap", colour: "Beige", swatch: "#cbb393", category: "accessories", price: 2999, sizeLabel: "Size", sizes: ["One size"], isNew: true,
     images: ["/images/capFaith/cap_beige_product.jpg", "/images/capFaith/cap_beige_model.jpg"],
+    spin: { src: "/images/capFaith/spin_beige.mp4", card: "/images/capFaith/spin_beige_loop.mp4", still: "/images/capFaith/spin_beige.jpg" },
     description: "A soft washed cap with one word on the front: Faith, embroidered in black blackletter.",
     details: CAP_DETAILS, verse: { text: "For we walk by faith, not by sight.", ref: "2 Corinthians 5:7" },
   },
   {
     slug: "faith-cap-washed-black", family: "faith-cap", title: "Faith Cap", colour: "Washed Black", swatch: "#4b4a47", category: "accessories", price: 2999, sizeLabel: "Size", sizes: ["One size"], isNew: true,
     images: ["/images/capFaith/cap_washed_black_product.jpg", "/images/capFaith/cap_washed_black_model.jpg"],
+    spin: { src: "/images/capFaith/spin_washed_black.mp4", card: "/images/capFaith/spin_washed_black_loop.mp4", still: "/images/capFaith/spin_washed_black.jpg" },
     description: "The Faith cap in washed black, with the word embroidered in off-white blackletter.",
     details: CAP_DETAILS, verse: { text: "Now faith is the substance of things hoped for, the evidence of things not seen.", ref: "Hebrews 11:1" },
   },
   {
     slug: "faith-cap-black", family: "faith-cap", title: "Faith Cap", colour: "Black", swatch: "#111111", category: "accessories", price: 2999, sizeLabel: "Size", sizes: ["One size"], isNew: true,
     images: ["/images/capFaith/cap_black_product.jpg", "/images/capFaith/cap_black_model.jpg"],
+    spin: { src: "/images/capFaith/spin_black.mp4", card: "/images/capFaith/spin_black_loop.mp4", still: "/images/capFaith/spin_black.jpg" },
     description: "The Faith cap in deep black, with the word embroidered in off-white blackletter.",
     details: CAP_DETAILS, verse: { text: "Watch ye, stand fast in the faith, quit you like men, be strong.", ref: "1 Corinthians 16:13" },
   },

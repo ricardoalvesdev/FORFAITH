@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AmbientVideo } from "@/components/AmbientVideo";
 import { Carousel } from "@/components/Carousel";
+import { FadeOnScroll } from "@/components/FadeOnScroll";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { PRODUCTS } from "@/lib/products";
@@ -19,19 +20,20 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-ink text-white">
+      {/* Hero: the big logo holds still while the film scrolls behind it, then leaves with the film.
+          The header shows its own small logo once this one has gone (see SiteHeader).
+          No overflow-hidden on the section: it would stop the logo from sticking. */}
+      <section className="relative h-[100svh] min-h-[560px] bg-ink text-white">
         <video className="absolute inset-0 h-full w-full object-cover" src="/images/hero/wheat-sunset.mp4" poster="/images/hero/wheat-sunset.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
         {/* Even shade, a little deeper at the bottom, so the verse reads against the sun. */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/35 to-black/30" />
-        <div className="relative flex h-full flex-col items-center px-6 pb-12 pt-28 text-center sm:pb-16">
-          <h1 className="sr-only">For Faith</h1>
-          <div className="my-auto max-w-3xl">
-            <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“And the light shineth in darkness; and the darkness comprehended it not.”</p>
-            <p className="cap mt-6 text-white/80">John 1:5</p>
-            <p className="mx-auto mt-8 max-w-md leading-relaxed text-white/90">Every piece we make carries a verse. You will find it on the label, and on the page of everything we sell.</p>
-          </div>
-          <Link href="/shop" className="cap link-u mt-8">View collection</Link>
+        <FadeOnScroll className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-12 text-center sm:pb-16">
+          <p className="verse max-w-3xl text-balance text-xl leading-snug sm:text-3xl">“And the light shineth in darkness; and the darkness comprehended it not.”</p>
+          <p className="cap mt-5 text-white/80">John 1:5</p>
+          <p className="mt-6 max-w-md leading-relaxed text-white/90">Every piece we make carries a verse. You will find it on the label, and on the page of everything we sell.</p>
+        </FadeOnScroll>
+        <div className="pointer-events-none absolute inset-0">
+          <h1 id="hero-logo" className="wordmark sticky top-[calc(44svh-4.675vw)] whitespace-nowrap text-center text-[9.35vw] leading-none min-[900px]:top-[calc(44svh-3.91vw)] min-[900px]:text-[7.82vw]">For Faith</h1>
         </div>
       </section>
 
@@ -66,12 +68,12 @@ export default function Home() {
 
       {/* One piece, every colour */}
       <Reveal as="section" className="mx-auto max-w-[1600px] px-4 pt-24 sm:px-6 sm:pt-36">
-        <div className="mb-10 text-center sm:mb-12">
-          <h2 className="heading text-3xl sm:text-4xl lg:text-5xl">The Faith Cap</h2>
-          <p className="mono mt-4 text-ink-2">One word. Three colours.</p>
+        <div className="mb-6 flex items-end justify-between">
+          <h2 className="cap">The Faith Cap</h2>
+          <Link href="/shop?c=accessories" className="cap link-u">View all</Link>
         </div>
         <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
-          {caps.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 33vw, 72vw" />)}
+          {caps.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 33vw, 72vw" spinning />)}
         </div>
       </Reveal>
 
