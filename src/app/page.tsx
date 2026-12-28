@@ -3,12 +3,16 @@ import Link from "next/link";
 import { Carousel } from "@/components/Carousel";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
-import { PRODUCTS, inCategory } from "@/lib/products";
+import { PRODUCTS } from "@/lib/products";
 
 export default function Home() {
   const newIn = PRODUCTS.filter((p) => p.isNew);
-  // Apparel not already shown in New in, so the two rows never repeat.
-  const more = [...inCategory("hoodies"), ...inCategory("tees")].filter((p) => !p.isNew).slice(0, 4);
+  // The hoodie takes the Emblem tee's place in the row, and the tee takes the hoodie's.
+  const tee = newIn.findIndex((p) => p.slug === "for-faith-emblem-tee-white");
+  const hoodie = newIn.findIndex((p) => p.slug === "for-faith-zip-hoodie-grey");
+  if (tee >= 0 && hoodie >= 0) [newIn[tee], newIn[hoodie]] = [newIn[hoodie], newIn[tee]];
+  // Pieces not already shown in New in, so the two rows never repeat.
+  const more = PRODUCTS.filter((p) => !p.isNew).slice(0, 4);
 
   return (
     <>
@@ -18,13 +22,13 @@ export default function Home() {
         {/* Even shade, a little deeper at the bottom, so the verse reads against the sun. */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/35 to-black/30" />
         <div className="relative flex h-full flex-col items-center px-6 pb-12 pt-28 text-center sm:pb-16">
+          <h1 className="sr-only">For Faith</h1>
           <div className="my-auto max-w-3xl">
             <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“And the light shineth in darkness; and the darkness comprehended it not.”</p>
             <p className="cap mt-6 text-white/80">John 1:5</p>
             <p className="mx-auto mt-8 max-w-md leading-relaxed text-white/90">Every piece we make carries a verse. You will find it on the label, and on the page of everything we sell.</p>
           </div>
-          <h1 className="heading mt-8 text-xl sm:text-2xl">Move with purpose</h1>
-          <Link href="/shop" className="cap link-u mt-4">View collection</Link>
+          <Link href="/shop" className="cap link-u mt-8">View collection</Link>
         </div>
       </section>
 
@@ -49,7 +53,7 @@ export default function Home() {
           </div>
         </Link>
         <Link href="/shop?c=tees" className="group relative block aspect-[4/5] overflow-hidden bg-paper-2 md:aspect-auto md:h-[min(85vh,900px)]">
-          <Image src="/images/editorial/tees-cloister.jpg" alt="Man in a stone cloister wearing the black For Faith tee, seen from behind" fill sizes="(min-width:768px) 50vw, 100vw" className="img-zoom object-cover" />
+          <Image src="/images/editorial/tees-back-closeup.jpg" alt="Close-up of the black For Faith T-shirt from behind, in daylight" fill sizes="(min-width:768px) 50vw, 100vw" className="img-zoom object-cover" />
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/50 to-transparent px-4 pb-10 pt-24 text-white">
             <h2 className="heading text-xl">T-shirts</h2>
             <span className="cap link-u">Shop T-shirts</span>

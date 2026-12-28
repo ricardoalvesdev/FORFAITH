@@ -50,13 +50,13 @@ export const PRODUCTS: Product[] = [
     details: TEE_DETAILS, verse: { text: "Be strong and of a good courage; be not afraid.", ref: "Joshua 1:9" },
   },
   {
-    slug: "for-faith-essential-tee-vintage-black", family: "essential-tee", title: "For Faith Essential T-Shirt", colour: "Vintage Black", swatch: "#232323", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL,
+    slug: "for-faith-essential-tee-vintage-black", family: "essential-tee", title: "For Faith Essential T-Shirt", colour: "Vintage Black", swatch: "#232323", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["/images/shirtC/tee_C_back_forfaith.jpg", "/images/shirtC/tee_C_01.jpg"],
     description: "Washed black, with For Faith in blackletter across the back and a row of six stars beneath. The tee we reach for first.",
     details: TEE_DETAILS, verse: { text: "And the light shineth in darkness; and the darkness comprehended it not.", ref: "John 1:5" },
   },
   {
-    slug: "for-faith-blackletter-tee-white", family: "blackletter-tee", title: "For Faith Blackletter T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL,
+    slug: "for-faith-blackletter-tee-white", family: "blackletter-tee", title: "For Faith Blackletter T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["/images/shirtD/tee_D_front_forfaith.jpg", "/images/shirtD/tee_D_model_forfaith.jpg"],
     description: "Clean white, with For Faith in black blackletter across the chest and a row of six stars beneath.",
     details: TEE_DETAILS, verse: { text: "Remember the days of old, consider the years of many generations.", ref: "Deuteronomy 32:7" },

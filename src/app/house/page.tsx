@@ -20,12 +20,9 @@ export default function HousePage() {
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-ink-2">For Faith makes clothes for people who carry their faith quietly and wear it every day. We make a few things well, and we build slowly from there.</p>
       </section>
 
-      <div className="mx-auto grid max-w-[1600px] gap-3 px-4 sm:px-6 md:grid-cols-[1.3fr_1fr]">
-        <div className="relative aspect-[4/3] bg-paper-2 md:aspect-auto md:h-[80vh]">
-          <Image src="/images/AboutUs/valley.jpg" alt="The Douro valley" fill sizes="(min-width:768px) 56vw, 100vw" className="object-cover" />
-        </div>
-        <div className="relative aspect-[4/5] bg-paper-2 md:aspect-auto md:h-[80vh]">
-          <Image src="/images/AboutUs/terraces.jpg" alt="Terraced hills in the north of Portugal" fill sizes="(min-width:768px) 44vw, 100vw" className="object-cover" />
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
+        <div className="relative aspect-[4/5] overflow-hidden bg-paper-2 md:aspect-[21/9]">
+          <Image src="/images/editorial/house-cliff.jpg" alt="Man in the black For Faith T-shirt on a cliff, looking out over a rough grey sea" fill priority sizes="(min-width:1600px) 1552px, (min-width:768px) 100vw, 190vw" className="object-cover object-[76%_50%] md:object-center" />
         </div>
       </div>
 
