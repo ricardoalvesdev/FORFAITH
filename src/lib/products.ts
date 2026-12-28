@@ -39,6 +39,12 @@ const CAP_DETAILS = ["Cotton twill", "Raised blackletter embroidery", "Curved br
 
 export const PRODUCTS: Product[] = [
   {
+    slug: "god-is-great-tee-white", family: "god-is-great-tee", title: "God Is Great T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
+    images: ["/images/shirtE/tee_E_front.jpg", "/images/shirtE/tee_E_model.jpg"],
+    description: "Three words in black blackletter, arched across the chest, with a row of six stars beneath.",
+    details: TEE_DETAILS, verse: { text: "Great is the LORD, and greatly to be praised; and his greatness is unsearchable.", ref: "Psalm 145:3" },
+  },
+  {
     slug: "for-faith-state-tee-vintage-white", family: "state-tee", title: "For Faith State T-Shirt", colour: "Vintage White", swatch: "#f1ede4", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["/images/shirtA/tee_A_02.jpg", "/images/shirtA/tee_A_01.jpg"],
     description: "A heavyweight boxy tee with the FOR FAITH state seal printed at the chest.",
