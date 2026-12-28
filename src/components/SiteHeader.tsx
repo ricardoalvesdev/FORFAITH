@@ -12,6 +12,7 @@ export const MENU: [string, string][] = [
   ["/jewellery", "Jewellery"],
   ["/shop?c=accessories", "Accessories"],
   ["/house", "The House"],
+  ["/ambassador", "For Faith Ambassador"],
   ["/help", "Help"],
 ];
 
@@ -59,7 +60,6 @@ export function SiteHeader() {
           </div>
           <Link href="/" className="wordmark text-[15px] min-[900px]:text-[18px]" aria-label="For Faith home">For Faith</Link>
           <div className="flex items-center justify-end gap-5">
-            <Link href="/jewellery" className="cap hidden md:inline">Jewellery</Link>
             <button type="button" onClick={() => openCart(true)} className="cap flex items-center gap-1.5" aria-label={`Open cart${ready && count ? `, ${count} items` : ""}`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
               <span className="tabular-nums">{ready ? count : 0}</span>
