@@ -73,7 +73,7 @@ export default function Home() {
           <Link href="/shop?c=accessories" className="cap link-u">View all</Link>
         </div>
         <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
-          {caps.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 33vw, 72vw" spinning />)}
+          {caps.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 33vw, 72vw" />)}
         </div>
       </Reveal>
 
