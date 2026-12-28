@@ -58,9 +58,16 @@ body {
 }
 
 .wordmark {
-  font-weight: 700;
-  letter-spacing: 0.32em;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  padding-left: 0.26em; /* balances the space after the last letter, so it sits centred */
   text-transform: uppercase;
+}
+@media (min-width: 900px) {
+  .wordmark {
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
+  }
 }
 
 /* Scripture is set apart in a quiet serif. */
