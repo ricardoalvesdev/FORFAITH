@@ -7,10 +7,10 @@ import { CATEGORIES, PRODUCTS, type Category } from "@/lib/products";
 
 export const metadata: Metadata = { title: "Shop" };
 
-const BANNERS: Record<string, { src: string; line: string; pos?: string; /** Extra classes, for photos that need a different crop on phones. */ crop?: string }> = {
+const BANNERS: Record<string, { src: string; line: string; pos?: string; /** Extra classes, for photos that need a different crop on phones. */ crop?: string; /** Taller and brighter, with the title at the bottom left on wide screens. For photos with a face in the middle. */ feature?: boolean }> = {
   all: { src: "/images/editorial/shop-horses.jpg", line: "Everything we make. Produced in limited runs.", pos: "center 88%" },
   tees: { src: "/images/editorial/tees-wall-real.jpg", line: "Heavyweight cotton, printed and finished in Portugal.", crop: "object-[0%_50%] md:object-[50%_60%]" },
-  hoodies: { src: "/images/editorial/hoodies-forfaith-real.jpg", line: "Brushed fleece, cut boxy, made to be lived in.", pos: "center 28%" },
+  hoodies: { src: "/images/editorial/hoodies-douro.jpg", line: "Brushed fleece, cut boxy, made to be lived in.", crop: "object-[58%_30%] md:object-[50%_35%]", feature: true },
   accessories: { src: "/images/accessories_cover.jpg", line: "The finishing pieces." },
 };
 
@@ -31,10 +31,10 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
 
   return (
     <>
-      <section className="relative h-[42vh] min-h-[280px] overflow-hidden bg-ink text-white">
-        <Image src={banner.src} alt="" fill priority sizes="100vw" style={{ objectPosition: banner.pos }} className={`object-cover opacity-75 ${banner.crop ?? ""}`} />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-        <div className="absolute inset-0 flex flex-col items-center justify-end gap-3 px-4 pb-10 text-center">
+      <section className={`relative min-h-[280px] overflow-hidden bg-ink text-white ${banner.feature ? "h-[52vh] md:h-[72vh]" : "h-[42vh]"}`}>
+        <Image src={banner.src} alt="" fill priority sizes="100vw" style={{ objectPosition: banner.pos }} className={`object-cover ${banner.feature ? "opacity-95" : "opacity-75"} ${banner.crop ?? ""}`} />
+        <div className={`absolute inset-0 bg-gradient-to-t ${banner.feature ? "from-black/60 via-black/10 via-50%" : "from-black/40"} to-transparent`} />
+        <div className={`absolute inset-0 mx-auto flex max-w-[1600px] flex-col items-center justify-end gap-3 px-4 pb-10 text-center sm:px-6 ${banner.feature ? "md:items-start md:text-left" : ""}`}>
           <h1 className="heading text-2xl sm:text-3xl">{cat ? cat.label : "Spring/Summer ’26"}</h1>
           <p className="cap text-white/85">{banner.line}</p>
         </div>
@@ -54,7 +54,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
         </div>
       </div>
 
-      {/* The category strip below adds its own space, so this only needs room above. */}
+      {/* The footer adds its own space, so this only needs room above. */}
       <Reveal as="section" key={verse.ref} className="mx-auto max-w-3xl px-6 pt-32 text-center sm:pb-8 sm:pt-44">
         <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“{verse.text}”</p>
         <p className="cap mt-6 text-muted">{verse.ref}</p>

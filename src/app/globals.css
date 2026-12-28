@@ -50,6 +50,14 @@ body {
   text-transform: uppercase;
 }
 
+/* Typewriter captions: prices, colours and small notes. */
+.mono {
+  font-family: var(--font-mono-ui), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
 .heading {
   font-weight: 600;
   letter-spacing: 0.06em;

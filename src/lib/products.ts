@@ -35,6 +35,7 @@ const SOCKS = ["S / 36–39", "M / 40–43", "L / 44–47"];
 // Verses are quoted from the King James Version (public domain).
 const TEE_DETAILS = ["Heavyweight 260 gsm cotton jersey", "Boxy fit, dropped shoulder", "Enzyme-washed for a soft hand", "Made in Portugal"];
 const HOODIE_DETAILS = ["Brushed-back 450 gsm cotton fleece", "Relaxed fit, double-layer hood", "Rib cuffs and hem", "Made in Portugal"];
+const CAP_DETAILS = ["Washed cotton twill", "Raised blackletter embroidery", "Curved brim", "One size, adjustable"];
 
 export const PRODUCTS: Product[] = [
   {
@@ -78,6 +79,24 @@ export const PRODUCTS: Product[] = [
     images: ["/images/hoodieB/hoodie_B_01.jpg", "/images/hoodieB/hoodie_B_02.jpg"],
     description: "A clean black pullover hoodie. Nothing loud, everything considered.",
     details: HOODIE_DETAILS, verse: { text: "I can do all things through Christ which strengtheneth me.", ref: "Philippians 4:13" },
+  },
+  {
+    slug: "faith-cap-beige", family: "faith-cap", title: "Faith Cap", colour: "Beige", swatch: "#cbb393", category: "accessories", price: 2999, sizeLabel: "Size", sizes: ["One size"], isNew: true,
+    images: ["/images/capFaith/cap_film_beige.jpg", "/images/capFaith/cap_beige_worn.jpg"],
+    description: "A soft washed cap with one word on the front: Faith, embroidered in black blackletter.",
+    details: CAP_DETAILS, verse: { text: "For we walk by faith, not by sight.", ref: "2 Corinthians 5:7" },
+  },
+  {
+    slug: "faith-cap-washed-black", family: "faith-cap", title: "Faith Cap", colour: "Washed Black", swatch: "#3a3a3a", category: "accessories", price: 2999, sizeLabel: "Size", sizes: ["One size"], isNew: true,
+    images: ["/images/capFaith/cap_film_black.jpg", "/images/capFaith/cap_black_worn.jpg"],
+    description: "The Faith cap in washed black, with the word embroidered in off-white blackletter.",
+    details: CAP_DETAILS, verse: { text: "Now faith is the substance of things hoped for, the evidence of things not seen.", ref: "Hebrews 11:1" },
+  },
+  {
+    slug: "faith-cap-washed-olive", family: "faith-cap", title: "Faith Cap", colour: "Washed Olive", swatch: "#77735c", category: "accessories", price: 2999, sizeLabel: "Size", sizes: ["One size"], isNew: true,
+    images: ["/images/capFaith/cap_film_olive.jpg", "/images/capFaith/cap_film_olive_worn.jpg"],
+    description: "The Faith cap in washed olive, with a small, clean “for faith” stitched beneath the word. Made to go with the olive zip hoodie.",
+    details: CAP_DETAILS, verse: { text: "Watch ye, stand fast in the faith, quit you like men, be strong.", ref: "1 Corinthians 16:13" },
   },
   {
     slug: "faith-crew-socks-white", family: "crew-socks", title: "Faith Crew Socks", colour: "White", swatch: "#ffffff", category: "accessories", price: 1999, sizeLabel: "Size", sizes: SOCKS,

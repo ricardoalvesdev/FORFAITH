@@ -4,7 +4,6 @@ import Link from "next/link";
 import "./globals.css";
 import { CartProvider } from "@/components/Cart";
 import { CartDrawer } from "@/components/CartDrawer";
-import { CategoryStrip } from "@/components/CategoryStrip";
 import { Newsletter } from "@/components/Newsletter";
 import { SiteHeader } from "@/components/SiteHeader";
 
@@ -30,10 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <CartDrawer />
-          <CategoryStrip />
 
           {/* Same layout and styling as the Pressroom footer, in For Faith's words. */}
-          <footer className="bg-ink text-white">
+          <footer className="mt-32 bg-ink text-white">
             <div className="mx-auto grid max-w-[1400px] gap-12 px-5 pb-12 pt-20 sm:px-8 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
               <div>
                 <p className="text-2xl font-medium tracking-tight">A verse, every week.</p>

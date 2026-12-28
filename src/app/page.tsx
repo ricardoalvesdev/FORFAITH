@@ -1,12 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AmbientVideo } from "@/components/AmbientVideo";
 import { Carousel } from "@/components/Carousel";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { PRODUCTS } from "@/lib/products";
 
 export default function Home() {
-  const newIn = PRODUCTS.filter((p) => p.isNew);
+  // The caps have a row of their own further down.
+  const caps = PRODUCTS.filter((p) => p.family === "faith-cap");
+  const newIn = PRODUCTS.filter((p) => p.isNew && !caps.includes(p));
   // The hoodie takes the Emblem tee's place in the row, and the tee takes the hoodie's.
   const tee = newIn.findIndex((p) => p.slug === "for-faith-emblem-tee-white");
   const hoodie = newIn.findIndex((p) => p.slug === "for-faith-zip-hoodie-grey");
@@ -46,7 +49,7 @@ export default function Home() {
       {/* Two feature tiles */}
       <section className="mx-auto mt-20 grid max-w-[1600px] gap-3 px-4 sm:mt-28 sm:px-6 md:grid-cols-2">
         <Link href="/shop?c=hoodies" className="group relative block aspect-[4/5] overflow-hidden bg-paper-2 md:aspect-auto md:h-[min(85vh,900px)]">
-          <Image src="/images/editorial/hoodies-forfaith-real.jpg" alt="Man in a black For Faith sweatshirt with an embroidered blackletter wordmark and cross" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "45% 20%" }} className="img-zoom object-cover" />
+          <Image src="/images/editorial/hoodies-arms-film.jpg" alt="Woman laughing in the rain by a lake, hood up and arms open, in an olive zip hoodie" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 92%" }} className="img-zoom object-cover" />
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/50 to-transparent px-4 pb-10 pt-24 text-white">
             <h2 className="heading text-xl">Hoodies &amp; fleece</h2>
             <span className="cap link-u">Shop hoodies</span>
@@ -61,8 +64,19 @@ export default function Home() {
         </Link>
       </section>
 
+      {/* One piece, every colour */}
+      <Reveal as="section" className="mx-auto max-w-[1600px] px-4 pt-24 sm:px-6 sm:pt-36">
+        <div className="mb-10 text-center sm:mb-12">
+          <h2 className="heading text-3xl sm:text-4xl lg:text-5xl">The Faith Cap</h2>
+          <p className="mono mt-4 text-ink-2">One word. Three colours.</p>
+        </div>
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
+          {caps.map((p) => <ProductCard key={p.slug} p={p} centred sizes="(min-width:640px) 33vw, 72vw" />)}
+        </div>
+      </Reveal>
+
       {/* More apparel */}
-      <Reveal as="section" className="mx-auto max-w-[1600px] px-4 pt-20 sm:px-6">
+      <Reveal as="section" className="mx-auto max-w-[1600px] px-4 pt-24 sm:px-6 sm:pt-36">
         <div className="mb-6 flex items-end justify-between">
           <h2 className="cap">The essentials</h2>
           <Link href="/shop" className="cap link-u">View all</Link>
@@ -72,26 +86,21 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {/* The House */}
-      <Reveal as="section" className="mx-auto max-w-[1600px] px-4 pt-24 sm:px-6">
-        <div className="grid gap-3 md:grid-cols-[1fr_1fr_1.1fr]">
-          <div className="relative aspect-[2/3] overflow-hidden bg-paper-2">
-            <Image src="/images/editorial/house-ridge-v3.jpg" alt="A young man on a misty ridge at sunrise, arms open, face to the light" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
-          </div>
-          <div className="relative hidden aspect-[2/3] overflow-hidden bg-paper-2 md:block">
-            <Image src="/images/editorial/house-hillside-v3.jpg" alt="Friends sitting on a hillside at sunrise, laughing over a hot drink" fill sizes="33vw" className="object-cover" />
-          </div>
-          <div className="flex flex-col justify-center py-10 md:px-10 lg:px-14">
-            <p className="cap flex items-center gap-3 text-gold"><span className="h-px w-8 bg-gold" aria-hidden />The House</p>
-            <h2 className="heading mt-6 text-3xl leading-[1.05] sm:text-4xl lg:text-[2.6rem]">For those <span className="whitespace-nowrap">who believe</span></h2>
-            <p className="mt-6 max-w-sm text-[1.05rem] leading-relaxed text-ink-2">For Faith is a small house in Portugal making clothes for people who carry their faith quietly and wear it every day.</p>
-            <p className="cap mt-6 text-muted">Limited runs · Made to last</p>
-            <div className="mt-10">
-              <Link href="/house" className="btn">Read our story</Link>
-            </div>
-          </div>
+      {/* The House: the film fills the section. She stays left of centre, so the text takes the empty side.
+          The negative margin closes the usual gap, so the film runs straight into the footer. */}
+      <section className="relative isolate -mb-32 mt-24 h-[min(100svh,760px)] overflow-hidden bg-ink text-white md:h-auto md:aspect-video md:max-h-[100svh] md:min-h-[560px] md:w-full">
+        <AmbientVideo src="/images/editorial/house-film.mp4" still="/images/editorial/house-film.jpg" className="absolute inset-0 h-full w-full object-cover object-[46%_50%] md:object-center" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 via-45% to-transparent to-75% md:bg-gradient-to-l md:from-black/70 md:via-black/30 md:via-50% md:to-100%" aria-hidden />
+        <div className="relative mx-auto flex h-full max-w-[1600px] items-end px-6 pb-12 md:items-center md:justify-end md:pb-0 md:pr-[6vw]">
+          <Reveal className="max-w-sm">
+            <p className="cap flex items-center gap-3 text-white/80"><span className="h-px w-8 bg-white/60" aria-hidden />The House</p>
+            <h2 className="heading mt-5 text-3xl leading-[1.05] sm:text-4xl lg:text-[2.6rem]">For those <span className="whitespace-nowrap">who believe</span></h2>
+            <p className="mt-5 leading-relaxed text-white/90 md:mt-6 md:text-[1.05rem]">For Faith is a small house in Portugal making clothes for people who carry their faith quietly and wear it every day.</p>
+            <p className="cap mt-5 text-white/70 md:mt-6">Limited runs · Made to last</p>
+            <Link href="/house" className="btn btn-light mt-8 md:mt-10">Read our story</Link>
+          </Reveal>
         </div>
-      </Reveal>
+      </section>
     </>
   );
 }

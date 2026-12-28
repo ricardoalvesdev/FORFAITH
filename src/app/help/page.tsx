@@ -29,6 +29,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p><strong className="font-medium text-ink">T-shirts and hoodies</strong> are cut boxy and slightly oversized. Take your usual size, or size down for a closer fit.</p>
+        <p><strong className="font-medium text-ink">Caps</strong> come in one adjustable size.</p>
         <p><strong className="font-medium text-ink">Socks</strong> come in S (EU 36–39), M (40–43) and L (44–47).</p>
       </>
     ),
