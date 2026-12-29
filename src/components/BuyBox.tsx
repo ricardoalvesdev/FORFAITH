@@ -13,11 +13,12 @@ export function BuyBox({ p, colours }: { p: Product; colours: Product[] }) {
 
   return (
     <div>
-      <h1 className="heading text-lg leading-snug sm:text-xl">{p.pageTitle ?? p.title}</h1>
+      <h1 className={`heading leading-snug ${p.subtitle ? "text-2xl sm:text-[1.7rem]" : "text-lg sm:text-xl"}`}>{p.pageTitle ?? p.title}</h1>
+      {p.subtitle && <p className="cap mt-1">{p.subtitle}</p>}
       {/* The verse is what sets each piece apart, so it sits right under the name. */}
-      <figure className="mt-3">
-        <blockquote className="verse text-balance text-2xl leading-snug sm:text-[1.7rem]">“{p.verse.text}”</blockquote>
-        <figcaption className="cap mt-2.5 text-muted">{p.verse.ref}</figcaption>
+      <figure className={p.subtitle ? "mt-4" : "mt-3"}>
+        <blockquote className="verse text-balance text-lg leading-snug">“{p.verse.text}”</blockquote>
+        <figcaption className="cap mt-2 text-muted">{p.verse.ref}</figcaption>
       </figure>
       <p className="cap mt-5">{eur(p.price)}</p>
 
