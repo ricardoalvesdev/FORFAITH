@@ -90,7 +90,7 @@ export default function Home() {
       {/* The House: the film fills the section, with a short line of text along the bottom so the faces stay clear.
           The negative margin closes the usual gap, so the film runs straight into the footer. */}
       <section className="relative isolate -mb-32 mt-24 h-[min(100svh,760px)] overflow-hidden bg-ink text-white md:h-auto md:aspect-video md:max-h-[100svh] md:min-h-[560px] md:w-full">
-        <AmbientVideo src="/images/editorial/faces-film-loop.mp4" still="/images/editorial/faces-film.jpg" className="absolute inset-0 h-full w-full object-cover" />
+        <AmbientVideo src="/images/editorial/faces-film-title.mp4" phoneSrc="/images/editorial/faces-film-title-phone.mp4" still="/images/editorial/faces-film.jpg" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/30 to-transparent" aria-hidden />
         <div className="relative mx-auto flex h-full max-w-[1600px] items-end px-6 pb-10 md:pb-12">
           <div className="flex w-full flex-col items-start gap-5 md:flex-row md:items-end md:justify-between">

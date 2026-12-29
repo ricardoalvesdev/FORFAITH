@@ -8,9 +8,10 @@ const FADE_IN = 1.2;
 /**
  * Silent looping background video that loads and plays only near the screen.
  * The film ends on black, so each loop fades up from black too: without that, the restart flashes.
+ * Phones get their own upright cut, so the closing title fits the narrow frame.
  * The still is used only when the film will not play (reduced motion, or autoplay blocked).
  */
-export function AmbientVideo({ src, still, className = "" }: { src: string; still: string; className?: string }) {
+export function AmbientVideo({ src, phoneSrc, still, className = "" }: { src: string; phoneSrc: string; still: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -52,5 +53,10 @@ export function AmbientVideo({ src, still, className = "" }: { src: string; stil
   }, [still]);
 
   // Its own layer, so the frosted header passing over it does not force repaints.
-  return <video ref={ref} src={src} className={`will-change-[opacity] ${className}`} style={{ opacity: 0 }} preload="none" muted loop playsInline aria-hidden />;
+  return (
+    <video ref={ref} className={`will-change-[opacity] ${className}`} style={{ opacity: 0 }} preload="none" muted loop playsInline aria-hidden>
+      <source src={phoneSrc} media="(max-width: 600px)" type="video/mp4" />
+      <source src={src} type="video/mp4" />
+    </video>
+  );
 }
