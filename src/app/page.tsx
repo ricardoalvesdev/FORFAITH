@@ -26,9 +26,9 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/20" />
         <div className="relative flex h-full flex-col items-center px-6 pb-12 pt-28 text-center [text-shadow:0_0_18px_rgb(40_22_8/0.55),0_1px_3px_rgb(40_22_8/0.35)] sm:pb-16">
           <h1 className="sr-only">For Faith</h1>
-          <div className="my-auto max-w-3xl">
-            <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“And the light shineth in darkness; and the darkness comprehended it not.”</p>
-            <p className="cap mt-6 text-white/80">John 1:5</p>
+          <div className="my-auto max-w-3xl translate-y-[15svh]">
+            <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“For with God nothing shall be impossible.”</p>
+            <p className="cap mt-6 text-white/80">Luke 1:37</p>
             <p className="mx-auto mt-8 max-w-md leading-relaxed text-white/90">Every piece carries a verse. Every verse carries a purpose. <span className="sm:block">Every design tells a story rooted in God.</span></p>
           </div>
           <Link href="/shop" className="cap link-u mt-8">View collection</Link>
