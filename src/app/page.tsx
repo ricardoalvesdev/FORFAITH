@@ -57,8 +57,8 @@ export default function Home() {
           </div>
         </Link>
         <Link href="/shop?c=tees" className="group relative block aspect-[4/5] overflow-hidden bg-paper-2 md:aspect-auto md:h-[min(85vh,900px)]">
-          <Image src="/images/editorial/tees-stone-wall.jpg" quality={90} alt="Man seen from behind against a sunlit stone wall, head bowed, in the black For Faith T-shirt" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 100%" }} className="img-zoom object-cover" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/50 to-transparent px-4 pb-10 pt-24 text-white">
+          <Image src="/images/editorial/tees-white-front.jpg" quality={90} alt="Model facing the camera in the white T-shirt with a small For Faith on the chest" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 0%" }} className="img-zoom object-cover" />
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/70 via-black/40 to-transparent px-4 pb-10 pt-28 text-white">
             <h2 className="heading text-xl">T-shirts</h2>
             <span className="cap link-u">Shop T-shirts</span>
           </div>
