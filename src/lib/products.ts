@@ -44,6 +44,12 @@ const CAP_DETAILS = ["Cotton twill", "Raised blackletter embroidery", "Curved br
 
 export const PRODUCTS: Product[] = [
   {
+    slug: "piazza-navona-tee-white", family: "piazza-navona-tee", title: "Piazza Navona T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
+    images: ["profile-hands", "model-back", "portrait", "close", "flat-back", "flat-front"].map((v) => `/images/shirtJ/sketch-${v}.jpg`),
+    description: "A loose ink sketch of the church on Piazza Navona after dark, printed large across the back. A small For Faith at the chest.",
+    details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "And the light shineth in darkness; and the darkness comprehended it not.", ref: "John 1:5" },
+  },
+  {
     slug: "god-is-great-back-print-tee-black", family: "god-is-great-back-tee", title: "God Is Great Back Print T-Shirt", pageTitle: "God Is Great – 100% Organic Cotton T-Shirt", colour: "Black", swatch: "#111111", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["profile-hands", "model-back", "portrait", "close", "flat-back", "flat-front"].map((v) => `/images/shirtH/black-v2-${v}.jpg`),
     description: "God Is Great, stacked large across the back in cream. A small For Faith at the chest.",
