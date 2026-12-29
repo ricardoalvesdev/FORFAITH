@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/BuyBox";
+import { Gallery } from "@/components/Gallery";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS, bySlug, colourways } from "@/lib/products";
 
@@ -32,14 +32,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
       </div>
 
       <div className="mx-auto grid max-w-[1600px] gap-8 px-4 pt-4 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
-        {/* Gallery: swipe on phones, a grid on larger screens */}
-        <div className={`no-scrollbar -mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 sm:mx-0 sm:grid sm:gap-2 sm:overflow-visible sm:px-0 ${p.images.length > 2 ? "sm:grid-cols-2" : "sm:grid-cols-1 lg:mx-auto lg:w-full lg:max-w-[760px]"}`}>
-          {p.images.map((src, i) => (
-            <div key={src} className={`relative aspect-[4/5] w-[88%] shrink-0 snap-start overflow-hidden bg-paper-2 sm:w-auto ${i === 0 && p.images.length % 2 === 1 ? "sm:col-span-2 sm:aspect-[8/7]" : ""}`}>
-              <Image src={src} alt={i === 0 ? `${p.title}, ${p.colour}` : ""} fill priority={i === 0} sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 88vw" style={i === 0 && p.zoom ? { scale: p.zoom } : undefined} className={i === 0 && p.images.length % 2 === 1 ? "object-contain" : "object-cover"} />
-            </div>
-          ))}
-        </div>
+        <Gallery images={p.images} name={`${p.title}, ${p.colour}`} zoom={p.zoom} />
 
         <div className="lg:sticky lg:top-20 lg:self-start lg:pb-10">
           <BuyBox p={p} colours={colours} />
