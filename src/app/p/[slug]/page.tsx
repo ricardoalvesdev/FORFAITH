@@ -6,6 +6,8 @@ import { BuyBox } from "@/components/BuyBox";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS, bySlug, colourways } from "@/lib/products";
 
+const MADE_IN = "Made in Portugal";
+
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
 }
@@ -19,6 +21,8 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
   const p = bySlug((await params).slug);
   if (!p) notFound();
   const colours = colourways(p);
+  // Fabric first, then fit, and where it is made last.
+  const facts = [...(p.fabric ?? []), ...p.details.filter((d) => d !== MADE_IN), MADE_IN];
   const related = PRODUCTS.filter((x) => x.category === p.category && x.family !== p.family).concat(PRODUCTS.filter((x) => x.category !== p.category && x.isNew)).slice(0, 4);
 
   return (
@@ -40,39 +44,15 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
         <div className="lg:sticky lg:top-20 lg:self-start lg:pb-10">
           <BuyBox p={p} colours={colours} />
 
-          <ul className="mt-6 grid grid-cols-3 gap-2 text-center">
-            {[
-              ["Free express", "over €150"],
-              ["14-day", "returns"],
-              ["Made in", "Portugal"],
-            ].map(([a, b]) => (
-              <li key={a} className="rounded-[4px] bg-paper-2 px-2 py-3">
-                <p className="cap text-[0.62rem]">{a}</p>
-                <p className="cap mt-0.5 text-[0.62rem] text-muted">{b}</p>
-              </li>
-            ))}
-          </ul>
-
-          <figure className="mt-10 border-y border-line py-7">
-            <p className="cap text-muted">The verse</p>
-            <blockquote className="verse mt-3 text-xl leading-snug">“{p.verse.text}”</blockquote>
-            <figcaption className="cap mt-3">{p.verse.ref}</figcaption>
-          </figure>
-
-          <p className="mt-7 leading-relaxed text-ink-2">{p.description}</p>
-
-          <details className="group mt-7 border-t border-line" open>
-            <summary className="cap flex cursor-pointer list-none items-center justify-between py-4">Details <span className="transition group-open:rotate-45">+</span></summary>
-            <ul className="space-y-1.5 pb-5 text-ink-2">{p.details.map((d) => <li key={d}>{d}</li>)}</ul>
+          <details className="group mt-6 border-t border-line" open>
+            <summary className="cap flex cursor-pointer list-none items-center justify-between py-3.5">Material &amp; details <span className="transition group-open:rotate-45">+</span></summary>
+            <div className="space-y-2 pb-4 leading-relaxed text-ink-2">
+              <p>{p.description}</p>
+              <p>{facts.join(" · ")}</p>
+            </div>
           </details>
-          {p.fabric && (
-            <details className="group border-t border-line" open>
-              <summary className="cap flex cursor-pointer list-none items-center justify-between py-4">Fabric &amp; composition <span className="transition group-open:rotate-45">+</span></summary>
-              <ul className="space-y-1.5 pb-5 text-ink-2">{p.fabric.map((f) => <li key={f}>{f}</li>)}</ul>
-            </details>
-          )}
           <details className="group border-y border-line">
-            <summary className="cap flex cursor-pointer list-none items-center justify-between py-4">Shipping &amp; returns <span className="transition group-open:rotate-45">+</span></summary>
+            <summary className="cap flex cursor-pointer list-none items-center justify-between py-3.5">Shipping &amp; returns <span className="transition group-open:rotate-45">+</span></summary>
             <div className="space-y-2 pb-5 text-ink-2">
               <p>Standard shipping €5. Free express shipping on orders over €150. Orders placed before 14:00 CET ship the same day.</p>
               <p>Returns accepted within 14 days of delivery, unworn and in the original packaging.</p>

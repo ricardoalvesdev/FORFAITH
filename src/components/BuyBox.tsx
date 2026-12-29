@@ -13,32 +13,39 @@ export function BuyBox({ p, colours }: { p: Product; colours: Product[] }) {
 
   return (
     <div>
-      <h1 className="heading text-lg sm:text-xl">{p.title}</h1>
-      <p className="cap mt-2">{eur(p.price)}</p>
+      <h1 className="heading text-lg leading-snug sm:text-xl">{p.pageTitle ?? p.title}</h1>
+      {/* The verse is what sets each piece apart, so it sits right under the name. */}
+      <figure className="mt-3">
+        <blockquote className="verse text-balance text-2xl leading-snug sm:text-[1.7rem]">“{p.verse.text}”</blockquote>
+        <figcaption className="cap mt-2.5 text-muted">{p.verse.ref}</figcaption>
+      </figure>
+      <p className="cap mt-5">{eur(p.price)}</p>
 
-      <p className="cap mt-8 text-muted">Colour: <span className="text-ink">{p.colour}</span></p>
-      {colours.length > 1 && (
-        <div className="mt-3 flex gap-2">
-          {colours.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/p/${c.slug}`}
-              scroll={false}
-              aria-label={c.colour}
-              title={c.colour}
-              className={`h-7 w-7 rounded-full border p-[3px] ${c.slug === p.slug ? "border-ink" : "border-transparent hover:border-line"}`}
-            >
-              <span className="block h-full w-full rounded-full border border-black/10" style={{ background: c.swatch }} />
-            </Link>
-          ))}
-        </div>
-      )}
+      <div className="mt-4 flex min-h-7 items-center justify-between gap-4">
+        <p className="cap text-muted">Colour: <span className="text-ink">{p.colour}</span></p>
+        {colours.length > 1 && (
+          <div className="flex gap-2">
+            {colours.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/p/${c.slug}`}
+                scroll={false}
+                aria-label={c.colour}
+                title={c.colour}
+                className={`h-7 w-7 rounded-full border p-[3px] ${c.slug === p.slug ? "border-ink" : "border-transparent hover:border-line"}`}
+              >
+                <span className="block h-full w-full rounded-full border border-black/10" style={{ background: c.swatch }} />
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
 
-      <div className="mt-8 flex items-center justify-between">
+      <div className="mt-4 flex items-center justify-between">
         <p className={`cap ${nudge && !size ? "text-[#b3261e]" : "text-muted"}`}>{nudge && !size ? `Choose a ${p.sizeLabel === "Size" ? "size" : p.sizeLabel.toLowerCase()}` : p.sizeLabel}</p>
         <Link href="/help#sizing" className="cap link-u text-muted">Size guide</Link>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6" role="radiogroup" aria-label={p.sizeLabel}>
+      <div className={`mt-2.5 grid gap-1.5 ${p.sizes.length <= 3 ? "grid-cols-3" : "grid-cols-6"}`} role="radiogroup" aria-label={p.sizeLabel}>
         {p.sizes.map((s) => (
           <button
             key={s}
@@ -46,7 +53,7 @@ export function BuyBox({ p, colours }: { p: Product; colours: Product[] }) {
             role="radio"
             aria-checked={size === s}
             onClick={() => setSize(s)}
-            className={`cap h-11 rounded-[4px] border transition ${p.sizes.length <= 3 ? "sm:col-span-2" : ""} ${size === s ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}
+            className={`cap h-11 rounded-[4px] border transition ${size === s ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}
           >
             {s}
           </button>
@@ -54,7 +61,7 @@ export function BuyBox({ p, colours }: { p: Product; colours: Product[] }) {
       </div>
 
       {p.comingSoon ? (
-        <div className="mt-8 rounded-[4px] border border-line p-5">
+        <div className="mt-4 rounded-[4px] border border-line p-5">
           <p className="cap">Coming soon</p>
           <p className="mt-2 text-ink-2">This piece is being made now. Leave your email and we will write to you the day it is ready.</p>
           <div className="mt-4"><Newsletter cta="Notify me" /></div>
@@ -66,12 +73,11 @@ export function BuyBox({ p, colours }: { p: Product; colours: Product[] }) {
             if (!size) return setNudge(true);
             add({ slug: p.slug, size, qty: 1 });
           }}
-          className="btn mt-8 w-full"
+          className="btn mt-4 w-full"
         >
           Add to cart
         </button>
       )}
-      <p className="cap mt-4 text-center text-muted">{p.comingSoon ? "Made in Portugal" : "In stock · Ships within 1–2 working days"}</p>
     </div>
   );
 }

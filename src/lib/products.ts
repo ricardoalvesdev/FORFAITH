@@ -5,6 +5,8 @@ export type Product = {
   /** Products in the same family are colourways of one piece. */
   family: string;
   title: string;
+  /** Longer name for the heading on the product page; cards and the cart keep the short one. */
+  pageTitle?: string;
   colour: string;
   swatch: string;
   category: Category;
@@ -42,13 +44,13 @@ const CAP_DETAILS = ["Cotton twill", "Raised blackletter embroidery", "Curved br
 
 export const PRODUCTS: Product[] = [
   {
-    slug: "god-is-great-back-print-tee-black", family: "god-is-great-back-tee", title: "God Is Great Back Print T-Shirt", colour: "Black", swatch: "#111111", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
+    slug: "god-is-great-back-print-tee-black", family: "god-is-great-back-tee", title: "God Is Great Back Print T-Shirt", pageTitle: "God Is Great – 100% Organic Cotton T-Shirt", colour: "Black", swatch: "#111111", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["profile-hands", "model-back", "portrait", "close", "flat-back", "flat-front"].map((v) => `/images/shirtH/black-v2-${v}.jpg`),
     description: "God Is Great, stacked large across the back in cream. A small For Faith at the chest.",
     details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Great is our Lord, and of great power: his understanding is infinite.", ref: "Psalm 147:5" },
   },
   {
-    slug: "god-is-great-back-print-tee-white", family: "god-is-great-back-tee", title: "God Is Great Back Print T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
+    slug: "god-is-great-back-print-tee-white", family: "god-is-great-back-tee", title: "God Is Great Back Print T-Shirt", pageTitle: "God Is Great – 100% Organic Cotton T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["profile-hands", "model-back", "portrait", "close", "flat-back", "flat-front"].map((v) => `/images/shirtH/white-v2-${v}.jpg`),
     description: "God Is Great, stacked large across the back in black. A small For Faith at the chest.",
     details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "For thou art great, and doest wondrous things: thou art God alone.", ref: "Psalm 86:10" },
