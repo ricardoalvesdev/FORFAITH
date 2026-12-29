@@ -15,6 +15,8 @@ export type Product = {
   images: string[];
   description: string;
   details: string[];
+  /** What it is made of, shown in its own section on the product page. */
+  fabric?: string[];
   verse: { text: string; ref: string };
   isNew?: boolean;
   /** Shown but not sold yet: the page offers a waitlist instead of the cart. */
@@ -33,7 +35,8 @@ const APPAREL = ["XS", "S", "M", "L", "XL", "XXL"];
 const SOCKS = ["S / 36–39", "M / 40–43", "L / 44–47"];
 
 // Verses are quoted from the King James Version (public domain).
-const TEE_DETAILS = ["Heavyweight 260 gsm cotton jersey", "Boxy fit, dropped shoulder", "Enzyme-washed for a soft hand", "Made in Portugal"];
+const TEE_DETAILS = ["Heavyweight, 260 gsm", "Boxy fit, dropped shoulder", "Made in Portugal"];
+const TEE_FABRIC = ["Single jersey", "100% cotton, organic open-end carded", "Fabric washed"];
 const HOODIE_DETAILS = ["Brushed-back 450 gsm cotton fleece", "Relaxed fit, double-layer hood", "Rib cuffs and hem", "Made in Portugal"];
 const CAP_DETAILS = ["Cotton twill", "Raised blackletter embroidery", "Curved brim", "One size, adjustable"];
 
@@ -42,31 +45,31 @@ export const PRODUCTS: Product[] = [
     slug: "god-is-great-tee-white", family: "god-is-great-tee", title: "God Is Great T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["/images/shirtE/tee_E_front.jpg", "/images/shirtE/tee_E_model.jpg"],
     description: "Three words in black blackletter, arched across the chest, with a row of six stars beneath.",
-    details: TEE_DETAILS, verse: { text: "Great is the LORD, and greatly to be praised; and his greatness is unsearchable.", ref: "Psalm 145:3" },
+    details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Great is the LORD, and greatly to be praised; and his greatness is unsearchable.", ref: "Psalm 145:3" },
   },
   {
     slug: "for-faith-state-tee-vintage-white", family: "state-tee", title: "For Faith State T-Shirt", colour: "Vintage White", swatch: "#f1ede4", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["/images/shirtA/tee_A_02.jpg", "/images/shirtA/tee_A_01.jpg"],
     description: "A heavyweight boxy tee with the FOR FAITH state seal printed at the chest.",
-    details: TEE_DETAILS, verse: { text: "Let your light so shine before men, that they may see your good works.", ref: "Matthew 5:16" },
+    details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Let your light so shine before men, that they may see your good works.", ref: "Matthew 5:16" },
   },
   {
     slug: "for-faith-emblem-tee-white", family: "emblem-tee", title: "For Faith Emblem T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["/images/shirtB/tee_B_02.jpg", "/images/shirtB/tee_B_front_ff.jpg"],
     description: "Three horses running free across the back, with For Faith and a small cross embroidered at the chest.",
-    details: TEE_DETAILS, verse: { text: "Be strong and of a good courage; be not afraid.", ref: "Joshua 1:9" },
+    details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Be strong and of a good courage; be not afraid.", ref: "Joshua 1:9" },
   },
   {
     slug: "for-faith-essential-tee-vintage-black", family: "essential-tee", title: "For Faith Essential T-Shirt", colour: "Vintage Black", swatch: "#232323", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["/images/shirtC/tee_C_back_forfaith.jpg", "/images/shirtC/tee_C_01.jpg"],
     description: "Washed black, with For Faith in blackletter across the back and a row of six stars beneath. The tee we reach for first.",
-    details: TEE_DETAILS, verse: { text: "And the light shineth in darkness; and the darkness comprehended it not.", ref: "John 1:5" },
+    details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "And the light shineth in darkness; and the darkness comprehended it not.", ref: "John 1:5" },
   },
   {
     slug: "for-faith-blackletter-tee-white", family: "blackletter-tee", title: "For Faith Blackletter T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["/images/shirtD/tee_D_front_forfaith.jpg", "/images/shirtD/tee_D_model_forfaith.jpg"],
     description: "Clean white, with For Faith in black blackletter across the chest and a row of six stars beneath.",
-    details: TEE_DETAILS, verse: { text: "Remember the days of old, consider the years of many generations.", ref: "Deuteronomy 32:7" },
+    details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Remember the days of old, consider the years of many generations.", ref: "Deuteronomy 32:7" },
   },
   {
     slug: "for-faith-zip-hoodie-grey", family: "zip-hoodie", title: "For Faith Zip Hoodie", colour: "Grey", swatch: "#7c7671", category: "hoodies", price: 13999, sizeLabel: "Size", sizes: APPAREL, isNew: true,

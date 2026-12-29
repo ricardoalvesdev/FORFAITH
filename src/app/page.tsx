@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { AmbientVideo } from "@/components/AmbientVideo";
 import { Carousel } from "@/components/Carousel";
-import { FadeOnScroll } from "@/components/FadeOnScroll";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { PRODUCTS } from "@/lib/products";
@@ -20,20 +19,19 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: the big logo holds still while the film scrolls behind it, then leaves with the film.
-          The header shows its own small logo once this one has gone (see SiteHeader).
-          No overflow-hidden on the section: it would stop the logo from sticking. */}
-      <section className="relative h-[100svh] min-h-[560px] bg-ink text-white">
-        <video className="absolute inset-0 h-full w-full object-cover" src="/images/hero/wheat-sunset.mp4" poster="/images/hero/wheat-sunset.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
-        {/* Even shade, a little deeper at the bottom, so the verse reads against the sun. */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/35 to-black/30" />
-        <FadeOnScroll className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-12 text-center sm:pb-16">
-          <p className="verse max-w-3xl text-balance text-xl leading-snug sm:text-3xl">“And the light shineth in darkness; and the darkness comprehended it not.”</p>
-          <p className="cap mt-5 text-white/80">John 1:5</p>
-          <p className="mt-6 max-w-md leading-relaxed text-white/90">Every piece we make carries a verse. You will find it on the label, and on the page of everything we sell.</p>
-        </FadeOnScroll>
-        <div className="pointer-events-none absolute inset-0">
-          <h1 id="hero-logo" className="wordmark sticky top-[calc(44svh-4.675vw)] whitespace-nowrap text-center text-[9.35vw] leading-none min-[900px]:top-[calc(44svh-3.91vw)] min-[900px]:text-[7.82vw]">For Faith</h1>
+      {/* Hero */}
+      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-ink text-white">
+        <video className="absolute inset-0 h-full w-full object-cover" src="/images/hero/misty-forest.mp4" poster="/images/hero/misty-forest.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
+        {/* Light shade only, so the video stays bright; the text carries its own soft shadow. */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/20" />
+        <div className="relative flex h-full flex-col items-center px-6 pb-12 pt-28 text-center [text-shadow:0_0_18px_rgb(40_22_8/0.55),0_1px_3px_rgb(40_22_8/0.35)] sm:pb-16">
+          <h1 className="sr-only">For Faith</h1>
+          <div className="my-auto max-w-3xl">
+            <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“And the light shineth in darkness; and the darkness comprehended it not.”</p>
+            <p className="cap mt-6 text-white/80">John 1:5</p>
+            <p className="mx-auto mt-8 max-w-md leading-relaxed text-white/90">Every piece carries a verse. Every verse carries a purpose. <span className="sm:block">Every design tells a story rooted in God.</span></p>
+          </div>
+          <Link href="/shop" className="cap link-u mt-8">View collection</Link>
         </div>
       </section>
 
@@ -88,19 +86,16 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {/* The House: the film fills the section. She stays left of centre, so the text takes the empty side.
+      {/* The House: the film fills the section, with a short line of text along the bottom so the faces stay clear.
           The negative margin closes the usual gap, so the film runs straight into the footer. */}
       <section className="relative isolate -mb-32 mt-24 h-[min(100svh,760px)] overflow-hidden bg-ink text-white md:h-auto md:aspect-video md:max-h-[100svh] md:min-h-[560px] md:w-full">
-        <AmbientVideo src="/images/editorial/house-film.mp4" still="/images/editorial/house-film.jpg" className="absolute inset-0 h-full w-full object-cover object-[46%_50%] md:object-center" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 via-45% to-transparent to-75% md:bg-gradient-to-l md:from-black/70 md:via-black/30 md:via-50% md:to-100%" aria-hidden />
-        <div className="relative mx-auto flex h-full max-w-[1600px] items-end px-6 pb-12 md:items-center md:justify-end md:pb-0 md:pr-[6vw]">
-          <Reveal className="max-w-sm">
-            <p className="cap flex items-center gap-3 text-white/80"><span className="h-px w-8 bg-white/60" aria-hidden />The House</p>
-            <h2 className="heading mt-5 text-3xl leading-[1.05] sm:text-4xl lg:text-[2.6rem]">For those <span className="whitespace-nowrap">who believe</span></h2>
-            <p className="mt-5 leading-relaxed text-white/90 md:mt-6 md:text-[1.05rem]">For Faith is a small house in Portugal making clothes for people who carry their faith quietly and wear it every day.</p>
-            <p className="cap mt-5 text-white/70 md:mt-6">Limited runs · Made to last</p>
-            <Link href="/house" className="btn btn-light mt-8 md:mt-10">Read our story</Link>
-          </Reveal>
+        <AmbientVideo src="/images/editorial/faces-film-loop.mp4" still="/images/editorial/faces-film.jpg" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/30 to-transparent" aria-hidden />
+        <div className="relative mx-auto flex h-full max-w-[1600px] items-end px-6 pb-10 md:pb-12">
+          <div className="flex w-full flex-col items-start gap-5 md:flex-row md:items-end md:justify-between">
+            <h2 className="heading text-2xl leading-tight md:text-3xl">For those who believe</h2>
+            <Link href="/house" className="cap link-u">Read our story</Link>
+          </div>
         </div>
       </section>
     </>

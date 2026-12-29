@@ -65,6 +65,12 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
             <summary className="cap flex cursor-pointer list-none items-center justify-between py-4">Details <span className="transition group-open:rotate-45">+</span></summary>
             <ul className="space-y-1.5 pb-5 text-ink-2">{p.details.map((d) => <li key={d}>{d}</li>)}</ul>
           </details>
+          {p.fabric && (
+            <details className="group border-t border-line" open>
+              <summary className="cap flex cursor-pointer list-none items-center justify-between py-4">Fabric &amp; composition <span className="transition group-open:rotate-45">+</span></summary>
+              <ul className="space-y-1.5 pb-5 text-ink-2">{p.fabric.map((f) => <li key={f}>{f}</li>)}</ul>
+            </details>
+          )}
           <details className="group border-y border-line">
             <summary className="cap flex cursor-pointer list-none items-center justify-between py-4">Shipping &amp; returns <span className="transition group-open:rotate-45">+</span></summary>
             <div className="space-y-2 pb-5 text-ink-2">
