@@ -7,15 +7,16 @@ import { Reveal } from "@/components/Reveal";
 import { PRODUCTS } from "@/lib/products";
 
 export default function Home() {
-  // The caps have a row of their own further down.
+  // The accessories have a row of their own further down; the caps stay out of New in.
   const caps = PRODUCTS.filter((p) => p.family === "faith-cap");
+  const accessories = PRODUCTS.filter((p) => p.slug === "faith-cap-beige" || p.slug === "faith-crew-socks-white");
   const newIn = PRODUCTS.filter((p) => p.isNew && !caps.includes(p));
   // The hoodie takes the Emblem tee's place in the row, and the tee takes the hoodie's.
   const tee = newIn.findIndex((p) => p.slug === "for-faith-emblem-tee-white");
   const hoodie = newIn.findIndex((p) => p.slug === "for-faith-zip-hoodie-grey");
   if (tee >= 0 && hoodie >= 0) [newIn[tee], newIn[hoodie]] = [newIn[hoodie], newIn[tee]];
-  // Pieces not already shown in New in, so the two rows never repeat.
-  const more = PRODUCTS.filter((p) => !p.isNew).slice(0, 4);
+  // Pieces not already shown in the rows above, so nothing repeats.
+  const more = PRODUCTS.filter((p) => p.slug === "faith-cap-washed-black" || (!p.isNew && !accessories.includes(p))).slice(0, 4);
 
   return (
     <>
@@ -64,14 +65,14 @@ export default function Home() {
         </Link>
       </section>
 
-      {/* One piece, every colour */}
+      {/* Accessories */}
       <Reveal as="section" className="mx-auto max-w-[1600px] px-4 pt-24 sm:px-6 sm:pt-36">
         <div className="mb-6 flex items-end justify-between">
-          <h2 className="cap">The Faith Cap</h2>
+          <h2 className="cap">Accessories</h2>
           <Link href="/shop?c=accessories" className="cap link-u">View all</Link>
         </div>
-        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
-          {caps.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 33vw, 72vw" />)}
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
+          {accessories.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 50vw, 72vw" />)}
         </div>
       </Reveal>
 
