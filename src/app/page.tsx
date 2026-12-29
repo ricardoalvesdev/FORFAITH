@@ -21,9 +21,9 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-ink text-white">
-        <video className="absolute inset-0 h-full w-full object-cover" src="/images/hero/misty-forest.mp4" poster="/images/hero/misty-forest.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
-        {/* Light shade only, so the video stays bright; the text carries its own soft shadow. */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/20" />
+        <video className="absolute inset-0 h-full w-full object-cover" src="/images/hero/sunrise-loop.mp4" poster="/images/hero/sunrise-loop.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
+        {/* The clouds behind the verse are bright: shade the top edge for the menu and the middle for the text. */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(30_18_8/0.4),rgb(30_18_8/0.08)_22%,rgb(30_18_8/0.12)_42%,rgb(30_18_8/0.36)_64%,rgb(30_18_8/0.42))]" />
         <div className="relative flex h-full flex-col items-center px-6 pb-12 pt-28 text-center [text-shadow:0_0_18px_rgb(40_22_8/0.55),0_1px_3px_rgb(40_22_8/0.35)] sm:pb-16">
           <h1 className="sr-only">For Faith</h1>
           <div className="my-auto max-w-3xl translate-y-[15svh]">

@@ -43,43 +43,31 @@ const CAP_DETAILS = ["Cotton twill", "Raised blackletter embroidery", "Curved br
 export const PRODUCTS: Product[] = [
   {
     slug: "god-is-great-back-print-tee-black", family: "god-is-great-back-tee", title: "God Is Great Back Print T-Shirt", colour: "Black", swatch: "#111111", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
-    images: ["portrait", "model-back", "close", "flat-back", "flat-front", "side"].map((v) => `/images/shirtH/black-v2-${v}.jpg`),
+    images: ["profile-wide", "model-back", "portrait", "close", "flat-back", "flat-front"].map((v) => `/images/shirtH/black-v2-${v}.jpg`),
     description: "God Is Great, stacked large across the back in cream. A small For Faith at the chest.",
     details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Great is our Lord, and of great power: his understanding is infinite.", ref: "Psalm 147:5" },
   },
   {
     slug: "god-is-great-back-print-tee-white", family: "god-is-great-back-tee", title: "God Is Great Back Print T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
-    images: ["portrait", "model-back", "close", "flat-back", "flat-front", "side"].map((v) => `/images/shirtH/white-v2-${v}.jpg`),
+    images: ["profile-wide", "model-back", "portrait", "close", "flat-back", "flat-front"].map((v) => `/images/shirtH/white-v2-${v}.jpg`),
     description: "God Is Great, stacked large across the back in black. A small For Faith at the chest.",
     details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "For thou art great, and doest wondrous things: thou art God alone.", ref: "Psalm 86:10" },
   },
   {
     slug: "lamb-of-god-tee-grey", family: "lamb-tee", title: "Lamb of God T-Shirt", colour: "Heather Grey", swatch: "#b9b9b7", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
-    images: ["flat", "model", "close", "front", "side", "back"].map((v) => `/images/shirtI/lamb-v2-${v}.jpg`),
+    images: ["profile-wide", "model", "close", "flat", "front", "back"].map((v) => `/images/shirtI/lamb-v2-${v}.jpg`),
     description: "The Lamb of God carrying a banner, set in an oval landscape under rays of light. Drawn like a woodcut and printed in deep red.",
     details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Behold the Lamb of God, which taketh away the sin of the world.", ref: "John 1:29" },
   },
   {
     slug: "for-faith-wordmark-tee-white-black", family: "wordmark-tee", title: "For Faith Wordmark T-Shirt", colour: "White / Black", swatch: "#111111", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
-    images: ["portrait", "close", "flat", "front", "side", "back"].map((v) => `/images/shirtF/black-v2-${v}.jpg`),
+    images: ["profile-wide", "portrait", "close", "flat", "front", "back"].map((v) => `/images/shirtF/black-v2-${v}.jpg`),
     description: "A clean white tee with a small For Faith at the chest, in black.",
     details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Watch ye, stand fast in the faith, quit you like men, be strong.", ref: "1 Corinthians 16:13" },
   },
   {
-    slug: "chapel-tee-white", family: "chapel-tee", title: "Chapel T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
-    images: ["/images/shirtG/tee_G_back_flat.jpg", "/images/shirtG/tee_G_model.jpg", "/images/shirtH/tee_H_white_front_flat.jpg"],
-    description: "A lakeside chapel under a descending dove, drawn in fine black outline across the back. A small For Faith at the chest.",
-    details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "How amiable are thy tabernacles, O LORD of hosts!", ref: "Psalm 84:1" },
-  },
-  {
-    slug: "for-faith-wordmark-tee-white-green", family: "wordmark-tee", title: "For Faith Wordmark T-Shirt", colour: "White / Green", swatch: "#186842", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
-    images: ["/images/shirtF/tee_F_green_front_flat.jpg", "/images/shirtF/tee_F_green_model.jpg"],
-    description: "A clean white tee with a small For Faith at the chest, printed in green.",
-    details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "For we walk by faith, not by sight.", ref: "2 Corinthians 5:7" },
-  },
-  {
     slug: "for-faith-wordmark-tee-white-red", family: "wordmark-tee", title: "For Faith Wordmark T-Shirt", colour: "White / Red", swatch: "#b01c24", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
-    images: ["portrait", "close", "flat", "front", "side", "back"].map((v) => `/images/shirtF/red-v2-${v}.jpg`),
+    images: ["profile-wide", "portrait", "close", "flat", "front", "back"].map((v) => `/images/shirtF/red-v2-${v}.jpg`),
     description: "A clean white tee with a small For Faith at the chest, in deep red.",
     details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Now faith is the substance of things hoped for, the evidence of things not seen.", ref: "Hebrews 11:1" },
   },
