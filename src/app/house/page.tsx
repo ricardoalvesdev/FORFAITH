@@ -22,29 +22,7 @@ export default function HousePage() {
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-ink-2">For Faith makes clothes for people who carry their faith quietly and wear it every day. We make a few things well, and we build slowly from there.</p>
       </section>
 
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
-        <div className="relative aspect-[4/5] overflow-hidden bg-paper-2 md:aspect-[21/9]">
-          <Image src="/images/editorial/house-cliff.jpg" alt="Man in the black For Faith T-shirt on a cliff, looking out over a rough grey sea" fill priority sizes="(min-width:1600px) 1552px, (min-width:768px) 100vw, 190vw" className="object-cover object-[76%_50%] md:object-center" />
-        </div>
-      </div>
-
-      {/* The story */}
-      <section className="mx-auto grid max-w-[1600px] items-center gap-10 px-4 pt-24 sm:px-6 sm:pt-32 md:grid-cols-2 md:gap-16">
-        <Reveal className="max-w-lg md:order-2">
-          <p className="cap text-muted">Why we began</p>
-          <h2 className="heading mt-4 text-2xl sm:text-3xl">Faith lives in ordinary days</h2>
-          <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-2">
-            <p>In a quiet room before anyone else is awake. On the walk to work. On the steps after a service, when nobody wants to go home yet.</p>
-            <p>We wanted clothes for those moments. Not a costume for Sunday, and not a slogan. Something well made that reminds you, quietly, of what you already believe.</p>
-            <p>So every piece we make begins with a verse, and carries it wherever you go.</p>
-          </div>
-        </Reveal>
-        <div className="relative aspect-[4/5] overflow-hidden bg-paper-2">
-          <Image src="/images/editorial/white-room-reading.jpg" quality={90} alt="Woman in the grey zip hoodie reading a Bible on a wooden chair in a sunlit white room" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-[1600px] gap-10 px-4 pt-24 sm:px-6 md:grid-cols-3">
+      <section className="mx-auto grid max-w-[1600px] gap-10 px-4 pt-4 sm:px-6 sm:pt-8 md:grid-cols-3">
         {VALUES.map(([t, d]) => (
           <Reveal key={t} className="border-t border-ink pt-6">
             <h2 className="cap">{t}</h2>
@@ -61,7 +39,7 @@ export default function HousePage() {
         <Reveal className="max-w-md md:px-8">
           <p className="cap text-muted">Made in Portugal</p>
           <h2 className="heading mt-4 text-2xl sm:text-3xl">Close to home, by hand</h2>
-          <p className="mt-5 leading-relaxed text-ink-2">We design in our studio and make everything within a few hours of it. That means we know the people who sew our hoodies, and we can visit them on a Tuesday.</p>
+          <p className="mt-5 leading-relaxed text-ink-2">We design in our studio and make our tees and hoodies within a few hours of it. That means we know the people who sew our hoodies, and we can visit them on a Tuesday.</p>
           <p className="verse mt-8 text-xl leading-snug">“Whatsoever ye do, do it heartily, as to the Lord.”</p>
           <p className="cap mt-2 text-muted">Colossians 3:23</p>
         </Reveal>
