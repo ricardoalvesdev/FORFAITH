@@ -52,8 +52,11 @@ export function SiteHeader() {
           overlay
             ? "border-transparent bg-transparent text-white"
             : // Frosted glass once it drops down: the page shows through, softly blurred.
-              "border-black/[0.06] bg-white/65 text-ink backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(1px))]:bg-white"
-        } ${overHero && scrolled ? "!top-0" : ""}`}
+              "border-black/[0.06] bg-white/65 text-ink backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(1px))]:bg-white max-md:bg-white max-md:backdrop-filter-none"
+        } ${overHero && scrolled ? "!top-0" : ""} ${
+          // iPhone Safari shows the page behind its floating address bar, above this one: carry the white up there too.
+          scrolled ? "max-md:before:absolute max-md:before:inset-x-0 max-md:before:bottom-full max-md:before:h-40 max-md:before:bg-white" : ""
+        }`}
       >
         <div className="mx-auto grid h-14 max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6">
           <div className="flex items-center gap-5">
