@@ -1,0 +1,120 @@
+{
+ "boxes": {
+  "tshirt": {
+   "name": "T-shirt box",
+   "inner": [
+    300,
+    230,
+    45
+   ],
+   "T": 1.5,
+   "L": 309.0,
+   "W": 234.5,
+   "H": 48.0,
+   "gap": 4.5,
+   "tuckInset": 5.5,
+   "tuck": 45.0,
+   "flap": 96.0,
+   "ear": 43.2,
+   "roll": 46.5,
+   "tab": 30,
+   "tabAt": [
+    58.625,
+    175.875
+   ],
+   "sheet": [
+    511.0,
+    610.0
+   ]
+  },
+  "hoodie": {
+   "name": "Hoodie box",
+   "inner": [
+    360,
+    280,
+    90
+   ],
+   "T": 1.5,
+   "L": 369.0,
+   "W": 284.5,
+   "H": 93.0,
+   "gap": 4.5,
+   "tuckInset": 5.5,
+   "tuck": 90.0,
+   "flap": 128.0,
+   "ear": 60,
+   "roll": 91.5,
+   "tab": 30,
+   "tabAt": [
+    71.125,
+    213.375
+   ],
+   "sheet": [
+    751.0,
+    845.0
+   ]
+  }
+ },
+ "verses": [
+  {
+   "ref": "Psalm 147:5",
+   "text": "Great is our Lord, and of great power: his understanding is infinite."
+  },
+  {
+   "ref": "Psalm 86:10",
+   "text": "For thou art great, and doest wondrous things: thou art God alone."
+  },
+  {
+   "ref": "John 1:29",
+   "text": "Behold the Lamb of God, which taketh away the sin of the world."
+  },
+  {
+   "ref": "1 Corinthians 16:13",
+   "text": "Watch ye, stand fast in the faith, quit you like men, be strong."
+  },
+  {
+   "ref": "Hebrews 11:1",
+   "text": "Now faith is the substance of things hoped for, the evidence of things not seen."
+  },
+  {
+   "ref": "John 1:5",
+   "text": "And the light shineth in darkness; and the darkness comprehended it not."
+  },
+  {
+   "ref": "Psalm 145:3",
+   "text": "Great is the LORD, and greatly to be praised; and his greatness is unsearchable."
+  },
+  {
+   "ref": "Matthew 5:16",
+   "text": "Let your light so shine before men, that they may see your good works."
+  },
+  {
+   "ref": "Joshua 1:9",
+   "text": "Be strong and of a good courage; be not afraid."
+  },
+  {
+   "ref": "Deuteronomy 32:7",
+   "text": "Remember the days of old, consider the years of many generations."
+  },
+  {
+   "ref": "Psalm 46:10",
+   "text": "Be still, and know that I am God."
+  },
+  {
+   "ref": "Isaiah 40:31",
+   "text": "They shall mount up with wings as eagles; they shall run, and not be weary."
+  },
+  {
+   "ref": "Philippians 4:13",
+   "text": "I can do all things through Christ which strengtheneth me."
+  },
+  {
+   "ref": "2 Corinthians 5:7",
+   "text": "For we walk by faith, not by sight."
+  },
+  {
+   "ref": "Psalm 119:105",
+   "text": "Thy word is a lamp unto my feet, and a light unto my path."
+  }
+ ]
+}

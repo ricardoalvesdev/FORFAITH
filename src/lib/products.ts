@@ -82,12 +82,6 @@ export const PRODUCTS: Product[] = [
     details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "And the light shineth in darkness; and the darkness comprehended it not.", ref: "John 1:5" },
   },
   {
-    slug: "god-is-great-tee-white", family: "god-is-great-tee", title: "God Is Great T-Shirt", colour: "White", swatch: "#ffffff", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
-    images: ["/images/shirtE/tee_E_front.jpg", "/images/shirtE/tee_E_model.jpg"],
-    description: "Three words in black blackletter, arched across the chest, with a row of six stars beneath.",
-    details: TEE_DETAILS, fabric: TEE_FABRIC, verse: { text: "Great is the LORD, and greatly to be praised; and his greatness is unsearchable.", ref: "Psalm 145:3" },
-  },
-  {
     slug: "for-faith-state-tee-vintage-white", family: "state-tee", title: "For Faith State T-Shirt", colour: "Vintage White", swatch: "#f1ede4", category: "tees", price: 4999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
     images: ["/images/shirtA/tee_A_02.jpg", "/images/shirtA/tee_A_01.jpg"],
     description: "A heavyweight boxy tee with the FOR FAITH state seal printed at the chest.",
@@ -113,14 +107,14 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "for-faith-zip-hoodie-grey", family: "zip-hoodie", title: "For Faith Zip Hoodie", colour: "Grey", swatch: "#7c7671", category: "hoodies", price: 13999, sizeLabel: "Size", sizes: APPAREL, isNew: true,
-    images: ["/images/hoodieA/hoodie_A_front_ff.jpg", "/images/hoodieA/hoodie_A_02.jpg"],
-    description: "A heavyweight washed zip hoodie with For Faith and a small cross embroidered tone-on-tone at the chest.",
+    images: ["/images/hoodieA/hoodie_A_front_plain.jpg", "/images/hoodieA/hoodie_A_02.jpg"],
+    description: "A heavyweight washed zip hoodie with For Faith embroidered tone-on-tone at the chest.",
     details: HOODIE_DETAILS, verse: { text: "Be still, and know that I am God.", ref: "Psalm 46:10" },
   },
   {
     slug: "for-faith-zip-hoodie-washed-olive", family: "zip-hoodie", title: "For Faith Zip Hoodie", colour: "Washed Olive", swatch: "#6f6e5c", category: "hoodies", price: 13999, sizeLabel: "Size", sizes: APPAREL,
-    images: ["/images/hoodieC/hoodie_C_01.jpg", "/images/hoodieC/hoodie_C_back_ff.jpg"],
-    description: "The zip hoodie in washed olive, with For Faith and a cross embroidered large across the back.",
+    images: ["/images/hoodieC/hoodie_C_01.jpg", "/images/hoodieC/hoodie_C_back_plain.jpg"],
+    description: "The zip hoodie in washed olive, with For Faith embroidered large across the back.",
     details: HOODIE_DETAILS, verse: { text: "They shall mount up with wings as eagles; they shall run, and not be weary.", ref: "Isaiah 40:31" },
   },
   {
@@ -168,5 +162,6 @@ export const colourways = (p: Product) => PRODUCTS.filter((x) => x.family === p.
 /** Euro price in the For Faith style: €1.200,00 */
 export const eur = (cents: number) => "€" + (cents / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export const FREE_SHIPPING_FROM = 15000;
+/** Advertised as €150. Prices end in .99, so an order that rounds to €150 (three T-shirts, €149,97) counts too. */
+export const FREE_SHIPPING_FROM = 14950;
 export const shippingFor = (subtotal: number) => (subtotal === 0 || subtotal >= FREE_SHIPPING_FROM ? 0 : 500);

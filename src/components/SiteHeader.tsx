@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FEATURES } from "@/lib/offers";
 import { useCart } from "./Cart";
 
 export const MENU: [string, string][] = [
@@ -12,6 +13,7 @@ export const MENU: [string, string][] = [
   ["/shop?c=accessories", "Accessories"],
   ["/house", "The House"],
   ["/ambassador", "For Faith Ambassador"],
+  ...(FEATURES.rewards ? [["/rewards", "Rewards"] as [string, string]] : []),
   ["/help", "Help"],
 ];
 
@@ -54,8 +56,6 @@ export function SiteHeader() {
             <button type="button" onClick={() => setMenu((v) => !v)} aria-label="Menu" aria-expanded={menu} className="-ml-1 p-1">
               <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden><path d={menu ? "M3 1l12 10M15 1 3 11" : "M0 1h18M0 6h18M0 11h18"} stroke="currentColor" strokeWidth="1.4" /></svg>
             </button>
-            <Link href="/shop" className="cap hidden sm:inline">Shop</Link>
-            <Link href="/house" className="cap hidden md:inline">The House</Link>
           </div>
           <Link href="/" className="wordmark text-[15px] min-[900px]:text-[18px]" aria-label="For Faith home">For Faith</Link>
           <div className="flex items-center justify-end gap-5">

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/BuyBox";
 import { Gallery } from "@/components/Gallery";
 import { ProductCard } from "@/components/ProductCard";
+import { FEATURES } from "@/lib/offers";
 import { PRODUCTS, bySlug, colourways } from "@/lib/products";
 
 const MADE_IN = "Made in Portugal";
@@ -44,6 +46,15 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
               <p>{facts.join(" · ")}</p>
             </div>
           </details>
+          {FEATURES.packaging && (
+            <details className="group border-t border-line">
+              <summary className="cap flex cursor-pointer list-none items-center justify-between py-3.5">Packaging <span className="transition group-open:rotate-45">+</span></summary>
+              <div className="flex gap-4 pb-5 text-ink-2">
+                <div className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden bg-paper-2"><Image src="/images/growth/studio-open-box.jpg" alt="Open black For Faith box with tissue paper and a verse card" fill sizes="96px" className="object-cover" /></div>
+                <p className="leading-relaxed">Folded in tissue, in a black box, with a card printed with the verse this piece carries. <Link href="/house#packaging" className="link-u text-ink">See how it arrives</Link></p>
+              </div>
+            </details>
+          )}
           <details className="group border-y border-line">
             <summary className="cap flex cursor-pointer list-none items-center justify-between py-3.5">Shipping &amp; returns <span className="transition group-open:rotate-45">+</span></summary>
             <div className="space-y-2 pb-5 text-ink-2">

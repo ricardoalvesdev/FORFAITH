@@ -167,3 +167,146 @@ body {
   }
 }
 
+/* ══ Card swap ════════════════════════════════════════════
+   Cards in a row around the front one; each card's slot arrives as
+   --t. A card is a photo to its edge. No shadows.
+   From Bencho (bencho.dev), MIT: components/CardSwap.tsx here. Its
+   two colour tokens are For Faith's own, set on this root only; --t
+   is written by the component on each card */
+.csw {
+  --fill-on: var(--ink);
+  --fill-slab: var(--paper);
+  /* the front card; everything else is a share of it */
+  --card: clamp(250px, 26vw, 400px);
+  width: 100%;
+  /* the outer cards run off a narrow screen rather than widen the page */
+  overflow-x: clip;
+  padding-block: 8px;
+  user-select: none;
+  -webkit-user-select: none;}
+
+.csw-stage {
+  position: relative;
+  width: var(--card);
+  aspect-ratio: 236 / 300;
+  margin-inline: auto;}
+
+/* a card is a photo to its edge and a solid label pill in the corner.
+   The original had a 3px slab frame and a hairline; For Faith does not */
+.csw-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  color: var(--fill-on, #17181a);
+  /* how the front card stands; a drag starts from it */
+  --lean: translateX(0);
+  z-index: var(--z);
+  transform: var(--t);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+  cursor: pointer;}
+
+/* the side cards are pictures only, paled back towards the page */
+.csw-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--fill-slab, #fff);
+  opacity: 0.3;
+  transition: opacity 600ms;
+  pointer-events: none;}
+
+.csw-card[data-front]::before { opacity: 0; }
+
+.csw-psalm, .csw-tag { transition: opacity 400ms; }
+
+.csw-card:not([data-front]) :is(.csw-psalm, .csw-tag) { opacity: 0; }
+
+.csw-card[data-front] { cursor: grab; touch-action: pan-y; }
+
+.csw-card:focus-visible { outline: 2px solid var(--fill-on); outline-offset: 3px; }
+
+.csw-card[data-front]:active { cursor: grabbing; }
+
+.csw-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  pointer-events: none;}
+
+.csw-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  translate: -50%;
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--fill-slab, #fff);
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;}
+
+/* a thin edge of light just inside the photo, brightest along the top
+   and faint at the sides, as if the card were glass. Drawn as a ring
+   (a gradient with its middle masked out) so it never tints the photo */
+.csw-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: 20px;
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.28) 35%, rgb(255 255 255 / 0.22) 70%, rgb(255 255 255 / 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;}
+
+/* the psalm, over the quiet top of the photo; the shade is part of it */
+.csw-psalm {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 10% 9% 26%;
+  text-align: center;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(rgb(12 18 26 / 0.62), rgb(12 18 26 / 0.4) 55%, transparent);
+  color: #fff;
+  font-size: clamp(19px, 1.75vw, 26px);
+  line-height: 1.3;
+  text-wrap: balance;
+  pointer-events: none;}
+
+/* phones: the original slanted stack, each card a step further back and
+   up to the right. The stage is flat, so the paint order is the z-index
+   and a card sent back goes behind the others at once */
+@media (max-width: 767.98px) {
+  .csw { --card: 236px; padding-block: 60px 22px; }
+  .csw-stage {
+    /* the stack reaches further right than the front card: this centres it */
+    left: -43px;
+    perspective: 1000px;
+    perspective-origin: 150px 119px; }
+  .csw-card {
+    --lean: skewY(6deg);
+    z-index: calc(9 - var(--k));
+    transform: translate3d(calc(var(--k) * 34px), calc(var(--k) * -26px), calc(var(--k) * -70px)) var(--lean); }
+  .csw-card::before { display: none; }
+  .csw-card:not([data-front]) :is(.csw-psalm, .csw-tag) { opacity: 1; }
+  .csw-psalm { padding: 21px 19px 64px; text-align: left; }
+  .csw-tag { left: 14px; bottom: 14px; translate: none; padding-inline: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csw-card, .csw-card::before, .csw-psalm, .csw-tag { transition: none; }
+}
+
+/* The box that opens from Share: it rises a little as it fades in. */
+.share-box[open] { animation: share-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.share-box[open]::backdrop { animation: share-veil 0.32s ease-out; }
+@keyframes share-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+@keyframes share-veil { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .share-box[open], .share-box[open]::backdrop { animation: none; }
+}

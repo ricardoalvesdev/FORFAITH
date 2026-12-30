@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { FREE_SHIPPING_FROM, eur } from "@/lib/products";
+import { FEATURES, pointsFor } from "@/lib/offers";
+import { eur } from "@/lib/products";
 import { useCart } from "./Cart";
 import { CartLines } from "./CartLines";
+import { ShippingBar } from "./ShippingBar";
+import { Upsell } from "./Upsell";
 
 export function CartDrawer() {
-  const { open, setOpen, lines, subtotal } = useCart();
-  const left = FREE_SHIPPING_FROM - subtotal;
+  const { open, setOpen, lines, subtotal, code, discount } = useCart();
 
   useEffect(() => {
     if (!open) return;
@@ -40,15 +42,15 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <p className="cap border-b border-line bg-paper-2 px-6 py-3 text-center text-ink-2">
-              {left > 0 ? `${eur(left)} away from free express shipping` : "Free express shipping on this order"}
-            </p>
+            <ShippingBar subtotal={subtotal} className="border-b border-line bg-paper-2 px-6 py-4" />
             <div className="flex-1 overflow-y-auto px-6">
               <CartLines onNavigate={() => setOpen(false)} />
+              {FEATURES.upsell && <Upsell title="Goes well with" max={2} onNavigate={() => setOpen(false)} className="border-t border-line pb-4 pt-5" />}
             </div>
             <div className="border-t border-line p-6">
               <div className="cap flex justify-between"><span>Subtotal</span><span>{eur(subtotal)}</span></div>
-              <p className="mt-1 text-xs text-muted">Shipping calculated at checkout.</p>
+              {code && <div className="cap mt-1.5 flex justify-between text-gold"><span>{code}</span><span>−{eur(discount)}</span></div>}
+              <p className="mt-1 text-xs text-muted">Shipping calculated at checkout.{FEATURES.rewards && ` You earn ${pointsFor(subtotal - discount)} points.`}</p>
               <Link href="/checkout" onClick={() => setOpen(false)} className="btn mt-5 w-full">Checkout</Link>
             </div>
           </>

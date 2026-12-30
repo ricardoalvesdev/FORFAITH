@@ -5,16 +5,45 @@ import { useState } from "react";
 import { useCart } from "@/components/Cart";
 import { CartLines } from "@/components/CartLines";
 import { ProductCard } from "@/components/ProductCard";
+import { ShippingBar } from "@/components/ShippingBar";
+import { Upsell } from "@/components/Upsell";
+import { FEATURES, pointsFor } from "@/lib/offers";
 import { PRODUCTS, eur, shippingFor } from "@/lib/products";
 
 const COUNTRIES = ["Portugal", "Spain", "France", "Germany", "Italy", "Netherlands", "Belgium", "Ireland", "Austria", "Poland"];
 
 const field = "w-full border border-line bg-white px-3.5 py-3 text-sm outline-none transition focus:border-ink";
 
+function DiscountCode() {
+  const { code, applyCode, removeCode } = useCart();
+  const [value, setValue] = useState("");
+  const [wrong, setWrong] = useState(false);
+
+  if (code) {
+    return (
+      <p className="cap flex items-center justify-between rounded-[4px] border border-line bg-white px-3.5 py-3">
+        <span>Code {code} applied</span>
+        <button type="button" onClick={removeCode} className="link-u text-muted hover:text-ink">Remove</button>
+      </p>
+    );
+  }
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); setWrong(!applyCode(value)); }}>
+      <div className="flex gap-2">
+        <input value={value} onChange={(e) => { setValue(e.target.value); setWrong(false); }} required placeholder="Discount code" aria-label="Discount code" aria-invalid={wrong} autoCapitalize="characters" autoComplete="off" className={`${field} min-w-0`} />
+        <button className="btn btn-line shrink-0 !px-5">Apply</button>
+      </div>
+      {wrong && <p role="alert" className="mt-2 text-xs text-[#b3261e]">We do not know that code. Check the spelling and try again.</p>}
+    </form>
+  );
+}
+
 export default function CheckoutPage() {
-  const { lines, ready, subtotal, clear } = useCart();
+  const { lines, ready, subtotal, code, discount, clear } = useCart();
   const [placed, setPlaced] = useState<string | null>(null);
+  // Free shipping counts what is in the cart, so a discount never takes it away.
   const shipping = shippingFor(subtotal);
+  const total = subtotal - discount + shipping;
 
   if (placed) {
     return (
@@ -59,6 +88,12 @@ export default function CheckoutPage() {
         <fieldset className="space-y-3">
           <legend className="cap mb-3">Contact</legend>
           <input type="email" required placeholder="Email" autoComplete="email" className={field} />
+          {FEATURES.welcomePopup && (
+            <label className="flex items-start gap-2.5 text-xs leading-relaxed text-ink-2">
+              <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-black" />
+              Email me new pieces, and a reminder if I leave something in my cart. Unsubscribe any time.
+            </label>
+          )}
         </fieldset>
         <fieldset className="space-y-3">
           <legend className="cap mb-3">Delivery</legend>
@@ -75,21 +110,25 @@ export default function CheckoutPage() {
             </select>
           </div>
         </fieldset>
+        {FEATURES.upsell && <Upsell title="Add to your order" max={3} className="rounded-[4px] border border-line px-5 pb-2 pt-5" />}
         <fieldset>
           <legend className="cap mb-3">Payment</legend>
           <p className="border border-dashed border-line p-4 text-sm text-muted">Draft store: no payment is taken. Placing the order only shows the confirmation screen.</p>
         </fieldset>
-        <button className="btn w-full" disabled={!ready}>Place order · {eur(subtotal + shipping)}</button>
+        <button className="btn w-full" disabled={!ready}>Place order · {eur(total)}</button>
       </form>
 
       <aside className="h-fit bg-paper-2 p-6 lg:sticky lg:top-20">
         <p className="cap">Order summary</p>
+        <ShippingBar subtotal={subtotal} className="mt-4" />
         <CartLines editable={false} />
+        {FEATURES.welcomePopup && <div className="border-t border-line py-5"><DiscountCode /></div>}
         <div className="space-y-2 border-t border-line pt-5">
           <div className="cap flex justify-between"><span className="text-muted">Subtotal</span><span>{eur(subtotal)}</span></div>
+          {code && <div className="cap flex justify-between text-gold"><span>{code}</span><span>−{eur(discount)}</span></div>}
           <div className="cap flex justify-between"><span className="text-muted">Shipping</span><span>{shipping === 0 ? "Free express" : eur(shipping)}</span></div>
-          <div className="cap flex justify-between pt-2 text-sm"><span>Total</span><span>{eur(subtotal + shipping)}</span></div>
-          <p className="text-xs text-muted">Prices include VAT.</p>
+          <div className="cap flex justify-between pt-2 text-sm"><span>Total</span><span>{eur(total)}</span></div>
+          <p className="text-xs text-muted">Prices include VAT.{FEATURES.rewards && ` You earn ${pointsFor(subtotal - discount)} points with this order.`}</p>
         </div>
       </aside>
     </div>

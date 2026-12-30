@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AmbientVideo } from "@/components/AmbientVideo";
+import { CardSwap } from "@/components/CardSwap";
 import { Carousel } from "@/components/Carousel";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
@@ -9,14 +10,14 @@ import { PRODUCTS } from "@/lib/products";
 export default function Home() {
   // The accessories have a row of their own further down; the caps stay out of New in.
   const caps = PRODUCTS.filter((p) => p.family === "faith-cap");
-  const accessories = PRODUCTS.filter((p) => p.slug === "faith-cap-beige" || p.slug === "faith-crew-socks-white");
+  const accessories = PRODUCTS.filter((p) => p.slug === "faith-cap-beige" || p.family === "crew-socks");
   const newIn = PRODUCTS.filter((p) => p.isNew && !caps.includes(p));
   // The hoodie takes the Emblem tee's place in the row, and the tee takes the hoodie's.
   const tee = newIn.findIndex((p) => p.slug === "for-faith-emblem-tee-white");
   const hoodie = newIn.findIndex((p) => p.slug === "for-faith-zip-hoodie-grey");
   if (tee >= 0 && hoodie >= 0) [newIn[tee], newIn[hoodie]] = [newIn[hoodie], newIn[tee]];
   // Pieces not already shown in the rows above, so nothing repeats.
-  const more = PRODUCTS.filter((p) => p.slug === "faith-cap-washed-black" || (!p.isNew && !accessories.includes(p))).slice(0, 4);
+  const more = PRODUCTS.filter((p) => (caps.includes(p) && !accessories.includes(p)) || (!p.isNew && !accessories.includes(p))).slice(0, 4);
 
   return (
     <>
@@ -50,7 +51,7 @@ export default function Home() {
       {/* Two feature tiles */}
       <section className="mx-auto mt-20 grid max-w-[1600px] gap-3 px-4 sm:mt-28 sm:px-6 md:grid-cols-2">
         <Link href="/shop?c=hoodies" className="group relative block aspect-[4/5] overflow-hidden bg-paper-2 md:aspect-auto md:h-[min(85vh,900px)]">
-          <Image src="/images/editorial/hoodies-open-arms-film.jpg" quality={90} alt="Woman laughing in the rain by the river, arms open, a grey zip hoodie over her shoulders" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 45%" }} className="img-zoom object-cover" />
+          <Image src="/images/editorial/hoodies-headland-film.jpg" quality={90} alt="Man in the grey For Faith zip hoodie on a headland above the sea, eyes closed, face to the wind" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 20%" }} className="img-zoom object-cover" />
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/50 to-transparent px-4 pb-10 pt-24 text-white">
             <h2 className="heading text-xl">Hoodies</h2>
             <span className="cap link-u">Shop hoodies</span>
@@ -71,8 +72,20 @@ export default function Home() {
           <h2 className="cap">Accessories</h2>
           <Link href="/shop?c=accessories" className="cap link-u">View all</Link>
         </div>
-        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
-          {accessories.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 50vw, 72vw" />)}
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
+          {accessories.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 33vw, 72vw" />)}
+        </div>
+      </Reveal>
+
+      {/* Campaign: one picture with a verse on the rock face, above the man. */}
+      <Reveal as="section" className="relative mt-24 sm:mt-36">
+        <Link href="/shop?c=tees" aria-label="Shop T-shirts" className="relative block aspect-[6/5] w-full overflow-hidden bg-paper-2 md:aspect-video md:max-h-[100svh]">
+          <Image src="/images/editorial/god-is-great-mountain.jpg" alt="A man in a God Is Great T-shirt on a green ridge, looking up at a mountain in the clouds" fill quality={90} sizes="(min-width:768px) 100vw, 150vw" className="object-cover object-[72%_60%]" />
+        </Link>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_36%,rgb(12_18_26/0.42),transparent)]" aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 top-[36%] -translate-y-1/2 px-6 text-center text-white [text-shadow:0_0_18px_rgb(12_18_26/0.5),0_1px_3px_rgb(12_18_26/0.35)]">
+          <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“I will lift up mine eyes unto the hills.”</p>
+          <p className="cap mt-4 text-white/85 sm:mt-6">Psalm 121:1</p>
         </div>
       </Reveal>
 
@@ -85,6 +98,15 @@ export default function Home() {
         <div className="grid grid-cols-2 gap-x-3 gap-y-10 lg:grid-cols-4">
           {more.map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
+      </Reveal>
+
+      {/* Psalms: a row of cards to go through by hand */}
+      <Reveal as="section" className="pt-24 sm:pt-32">
+        <div className="mb-10 px-6 text-center sm:mb-14">
+          <h2 className="heading text-2xl sm:text-3xl">A psalm for today</h2>
+          <p className="mx-auto mt-3 max-w-[34ch] text-balance text-[15px] leading-relaxed text-ink-2 sm:mt-4 sm:max-w-none sm:text-base">Share a message of hope with someone you love.</p>
+        </div>
+        <CardSwap />
       </Reveal>
 
       {/* The House: the film fills the section, with a short line of text along the bottom so the faces stay clear.
