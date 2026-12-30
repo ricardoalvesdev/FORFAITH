@@ -2,9 +2,8 @@
 
 /* "Card swap" from Bencho (bencho.dev), MIT licensed; the notice is at
    the foot of this file. The motion is the original's. What For Faith
-   changed: the pictures and psalms, and on wide screens larger cards
-   standing upright and opening out evenly to both sides. Phones keep the
-   original's slanted stack. The other cards can be pressed, a drag in the
+   changed: the pictures and psalms, and larger cards standing upright and
+   opening out evenly to both sides, soft and faint behind the front one. The other cards can be pressed, a drag in the
    row goes either way, keyboard use, and a finger on the front card pans
    it freely instead of scrolling the page. */
 
@@ -26,8 +25,8 @@ import { PSALMS as CARDS } from "@/lib/psalms";
    changing its slot and letting the transition carry it. The paint
    order is the z-index, so a card crossing from one side to the other
    passes behind the rest. Slots are in shares of the card's own width,
-   so the stylesheet alone decides how large the cards are. On a phone
-   the stylesheet sets the slanted stack from --k, the card's place. */
+   so the stylesheet alone decides how large the cards are, and with
+   --spread how far the row opens out. */
 
 /* clockwise from the middle: front, right, far right, far left, left */
 const SLOTS = [
@@ -38,7 +37,7 @@ const SLOTS = [
   { x: -78, scale: 0.84, z: 2 },
 ];
 
-const slot = (k: number) => `translateX(${SLOTS[k].x}%) scale(${SLOTS[k].scale})`;
+const slot = (k: number) => `translateX(calc(${SLOTS[k].x}% * var(--spread))) scale(${SLOTS[k].scale})`;
 
 export function CardSwap({
   /* off by default: a stack that reshuffles itself on a timer is a
@@ -104,8 +103,7 @@ export function CardSwap({
       const quick = far / Math.max(1, ev.timeStamp - d.t) > 0.6;
       /* a press, or a drag far or quick enough: the next card, or in
          the row the one before when it was pulled to the right */
-      const row = window.matchMedia("(min-width: 768px)").matches;
-      if (ev.type !== "pointercancel" && (far < 6 || far > 70 || (quick && far > 24))) { swap(row && far >= 6 && d.dx > 0 ? CARDS.length - 1 : 1); return; }
+      if (ev.type !== "pointercancel" && (far < 6 || far > 70 || (quick && far > 24))) { swap(far >= 6 && d.dx > 0 ? CARDS.length - 1 : 1); return; }
       /* not far enough: it springs back into the front slot */
       settle();
     };
@@ -154,7 +152,6 @@ export function CardSwap({
                  wins until it is cleared */
               style={{
                 ["--z" as string]: SLOTS[k].z,
-                ["--k" as string]: k,
                 ["--t" as string]: slot(k),
               }}
               onPointerDown={(e) => grab(e, c.id, front)}

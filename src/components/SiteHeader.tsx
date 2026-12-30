@@ -44,16 +44,13 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="cap relative z-50 bg-ink py-2 text-center text-[0.65rem] text-white/85">
-        Free express shipping over €150 · Made in Portugal
-      </div>
       <header
-        className={`${overHero ? "fixed inset-x-0 top-[30px]" : "sticky top-0"} z-40 border-b transition-[background-color,border-color,color,top,backdrop-filter] duration-500 ${
+        className={`${overHero ? "fixed inset-x-0 top-0" : "sticky top-0"} z-40 border-b transition-[background-color,border-color,color,backdrop-filter] duration-500 ${
           overlay
             ? "border-transparent bg-transparent text-white"
             : // Frosted glass once it drops down: the page shows through, softly blurred.
               "border-black/[0.06] bg-white/65 text-ink backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(1px))]:bg-white max-md:bg-white max-md:backdrop-filter-none"
-        } ${overHero && scrolled ? "!top-0" : ""} ${
+        } ${
           // iPhone Safari shows the page behind its floating address bar, above this one: carry the white up there too.
           scrolled ? "max-md:before:absolute max-md:before:inset-x-0 max-md:before:bottom-full max-md:before:h-40 max-md:before:bg-white" : ""
         }`}

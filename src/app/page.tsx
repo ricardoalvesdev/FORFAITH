@@ -30,7 +30,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-[calc(100svh-34px)] min-h-[500px] overflow-hidden bg-ink sm:h-[100svh] sm:min-h-[560px] text-white">
+      <section className="relative h-[100svh] min-h-[500px] overflow-hidden bg-ink sm:min-h-[560px] text-white">
         {/* The sun sits a little left of the middle of the film (47% on average): hang the film by that point so the sun stands above the verse. */}
         <video className="absolute left-1/2 top-1/2 aspect-video w-[calc(max(100vw,177.78svh,996px)*1.06)] max-w-none -translate-x-[47.35%] -translate-y-1/2 object-cover" src="/images/hero/sunrise-loop.mp4" poster="/images/hero/sunrise-loop.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
         {/* The clouds behind the verse are bright: shade the top edge for the menu and the middle for the text. */}
