@@ -6,11 +6,14 @@ import { useEffect, useState } from "react";
 import { FEATURES } from "@/lib/offers";
 import { useCart } from "./Cart";
 
-export const MENU: [string, string][] = [
+/** The clothes come first; the pages about us sit under a line. */
+const CLOTHES: [string, string][] = [
   ["/shop", "Shop all"],
   ["/shop?c=tees", "T-shirts"],
   ["/shop?c=hoodies", "Hoodies"],
   ["/shop?c=accessories", "Accessories"],
+];
+const PAGES: [string, string][] = [
   ["/house", "The House"],
   ["/ambassador", "For Faith Ambassador"],
   ["/sustainability", "Sustainability"],
@@ -71,14 +74,19 @@ export function SiteHeader() {
       {/* Menu drawer */}
       <div className={`fixed inset-0 z-[55] overflow-hidden ${menu ? "" : "pointer-events-none"}`} aria-hidden={!menu}>
         <div onClick={() => setMenu(false)} className={`absolute inset-0 bg-black/30 transition-opacity duration-300 ${menu ? "opacity-100" : "opacity-0"}`} />
-        <nav aria-label="Main" className={`absolute left-0 top-0 flex h-full w-full max-w-[380px] flex-col bg-white px-6 pb-8 pt-5 transition-transform duration-300 ${menu ? "translate-x-0" : "-translate-x-full"}`}>
+        <nav aria-label="Main" className={`absolute left-0 top-0 flex h-full w-full max-w-[380px] flex-col overflow-y-auto bg-white px-6 pb-8 pt-5 transition-transform duration-300 ${menu ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex items-center justify-between">
             <span className="wordmark !pl-0 text-sm">For Faith</span>
             <button type="button" onClick={() => setMenu(false)} className="text-xl leading-none" aria-label="Close menu">×</button>
           </div>
           <ul className="mt-10 space-y-1">
-            {MENU.map(([href, label]) => (
+            {CLOTHES.map(([href, label]) => (
               <li key={href}><Link href={href} onClick={() => setMenu(false)} className="heading block py-2 text-lg hover:text-muted">{label}</Link></li>
+            ))}
+          </ul>
+          <ul className="mb-8 mt-7 border-t border-line pt-7">
+            {PAGES.map(([href, label]) => (
+              <li key={href}><Link href={href} onClick={() => setMenu(false)} className="block py-2 text-base text-ink-2 hover:text-muted">{label}</Link></li>
             ))}
           </ul>
           <p className="verse mt-auto text-sm text-muted">“Thy word is a lamp unto my feet.” Psalm 119:105</p>
