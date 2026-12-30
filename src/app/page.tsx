@@ -7,17 +7,25 @@ import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { PRODUCTS } from "@/lib/products";
 
+/** Three ways further in: the brand, the community and how things are made.
+    The supplier-*.jpg pictures belong to Stanley/Stella, used with its OK (confirmed 30 December 2026). Our own are in images/panels/ours. */
+const PANELS = [
+  { href: "/house", over: "Who we are", title: "Our brand", src: "/images/editorial/supplier-brand.jpg", alt: "Smiling person with the hood of a blue hoodie pulled tight" },
+  { href: "/ambassador", over: "For Faith ambassadors", title: "Our network", src: "/images/editorial/supplier-network.jpg", alt: "Man looking through a rail of T-shirts" },
+  { href: "/sustainability", over: "How it is made", title: "Sustainability", src: "/images/editorial/supplier-sustainability.jpg", alt: "Hands holding a green cotton boll on the plant" },
+];
+
 export default function Home() {
-  // The accessories have a row of their own further down; the caps stay out of New in.
-  const caps = PRODUCTS.filter((p) => p.family === "faith-cap");
-  const accessories = PRODUCTS.filter((p) => p.slug === "faith-cap-beige" || p.family === "crew-socks");
+  // The accessories have a row of their own further down; the caps, the beanie and the bag stay out of New in.
+  const caps = PRODUCTS.filter((p) => ["faith-cap", "faith-beanie", "psalm-bag"].includes(p.family));
+  const accessories = PRODUCTS.filter((p) => ["faith-cap-beige", "faith-beanie-navy", "psalm-shopping-bag-teal", "faith-crew-socks-white"].includes(p.slug));
   const newIn = PRODUCTS.filter((p) => p.isNew && !caps.includes(p));
   // The hoodie takes the Emblem tee's place in the row, and the tee takes the hoodie's.
   const tee = newIn.findIndex((p) => p.slug === "for-faith-emblem-tee-white");
   const hoodie = newIn.findIndex((p) => p.slug === "for-faith-zip-hoodie-grey");
   if (tee >= 0 && hoodie >= 0) [newIn[tee], newIn[hoodie]] = [newIn[hoodie], newIn[tee]];
   // Pieces not already shown in the rows above, so nothing repeats.
-  const more = PRODUCTS.filter((p) => (caps.includes(p) && !accessories.includes(p)) || (!p.isNew && !accessories.includes(p))).slice(0, 4);
+  const more = PRODUCTS.filter((p) => (caps.includes(p) && !accessories.includes(p)) || (!p.isNew && p.family !== "crew-socks")).slice(0, 4);
 
   return (
     <>
@@ -26,9 +34,9 @@ export default function Home() {
         <video className="absolute inset-0 h-full w-full object-cover" src="/images/hero/sunrise-loop.mp4" poster="/images/hero/sunrise-loop.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
         {/* The clouds behind the verse are bright: shade the top edge for the menu and the middle for the text. */}
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(30_18_8/0.4),rgb(30_18_8/0.08)_22%,rgb(30_18_8/0.12)_42%,rgb(30_18_8/0.36)_64%,rgb(30_18_8/0.42))]" />
-        <div className="relative flex h-full flex-col items-center px-6 pb-12 pt-28 text-center [text-shadow:0_0_18px_rgb(40_22_8/0.55),0_1px_3px_rgb(40_22_8/0.35)] sm:pb-16">
+        <div className="relative flex h-full flex-col items-center px-6 pb-28 pt-28 text-center [text-shadow:0_0_18px_rgb(40_22_8/0.55),0_1px_3px_rgb(40_22_8/0.35)] sm:pb-16">
           <h1 className="sr-only">For Faith</h1>
-          <div className="my-auto max-w-3xl translate-y-[15svh]">
+          <div className="mb-[2svh] mt-auto max-w-3xl sm:mb-[9svh]">
             <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“For with God nothing shall be impossible.”</p>
             <p className="cap mt-6 text-white/80">Luke 1:37</p>
             <p className="mx-auto mt-8 max-w-md leading-relaxed text-white/90">Every piece carries a verse. Every verse carries a purpose. <span className="sm:block">Every design tells a story rooted in God.</span></p>
@@ -51,7 +59,7 @@ export default function Home() {
       {/* Two feature tiles */}
       <section className="mx-auto mt-20 grid max-w-[1600px] gap-3 px-4 sm:mt-28 sm:px-6 md:grid-cols-2">
         <Link href="/shop?c=hoodies" className="group relative block aspect-[4/5] overflow-hidden bg-paper-2 md:aspect-auto md:h-[min(85vh,900px)]">
-          <Image src="/images/editorial/hoodies-headland-film.jpg" quality={90} alt="Man in the grey For Faith zip hoodie on a headland above the sea, eyes closed, face to the wind" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 20%" }} className="img-zoom object-cover" />
+          <Image src="/images/editorial/hoodies-studio-framed.jpg" quality={90} alt="Man in the brown For Faith zip hoodie, half turned, against a pale grey studio wall" fill sizes="(min-width:768px) 50vw, 100vw" style={{ objectPosition: "50% 0%" }} className="img-zoom object-cover" />
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/50 to-transparent px-4 pb-10 pt-24 text-white">
             <h2 className="heading text-xl">Hoodies</h2>
             <span className="cap link-u">Shop hoodies</span>
@@ -72,8 +80,8 @@ export default function Home() {
           <h2 className="cap">Accessories</h2>
           <Link href="/shop?c=accessories" className="cap link-u">View all</Link>
         </div>
-        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
-          {accessories.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:640px) 33vw, 72vw" />)}
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-y-10 sm:px-0 lg:grid-cols-4 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
+          {accessories.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 72vw" />)}
         </div>
       </Reveal>
 
@@ -108,6 +116,21 @@ export default function Home() {
         </div>
         <CardSwap />
       </Reveal>
+
+      {/* Our brand, our network, sustainability: side by side, edge to edge; a row to swipe on phones */}
+      <section className="no-scrollbar mt-24 flex h-[26rem] snap-x snap-mandatory overflow-x-auto sm:mt-36 md:grid md:h-[32rem] md:grid-cols-3 lg:h-[36rem]">
+        {PANELS.map((p) => (
+          <Link key={p.href} href={p.href} className="group relative block w-[86%] shrink-0 snap-center overflow-hidden bg-ink text-center text-white md:w-auto">
+            <Image src={p.src} alt={p.alt} fill quality={90} sizes="(min-width:1280px) 46vw, (min-width:768px) 60vw, 170vw" className="img-zoom object-cover object-[50%_38%]" />
+            <div className="absolute inset-0 bg-black/40 transition-colors duration-500 group-hover:bg-black/30" aria-hidden />
+            <div className="absolute inset-0 flex flex-col items-center justify-between p-8 lg:p-12">
+              <p className="cap">{p.over}</p>
+              <h2 className="text-3xl tracking-tight lg:text-4xl">{p.title}</h2>
+              <span className="btn btn-line !h-9 !border-white/60 !px-5 !text-[0.7rem] !text-white group-hover:!bg-white group-hover:!text-ink">Learn more</span>
+            </div>
+          </Link>
+        ))}
+      </section>
 
       {/* The House: the film fills the section, with a short line of text along the bottom so the faces stay clear.
           The negative margin closes the usual gap, so the film runs straight into the footer. */}

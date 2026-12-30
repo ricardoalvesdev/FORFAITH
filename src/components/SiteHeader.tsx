@@ -13,6 +13,7 @@ export const MENU: [string, string][] = [
   ["/shop?c=accessories", "Accessories"],
   ["/house", "The House"],
   ["/ambassador", "For Faith Ambassador"],
+  ["/sustainability", "Sustainability"],
   ...(FEATURES.rewards ? [["/rewards", "Rewards"] as [string, string]] : []),
   ["/help", "Help"],
 ];

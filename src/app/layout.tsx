@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 const COLUMNS: [string, [string, string][]][] = [
   ["Shop", [["/shop", "Shop all"], ["/shop?c=tees", "T-shirts"], ["/shop?c=hoodies", "Hoodies"], ["/shop?c=accessories", "Accessories"]]],
-  ["For Faith", [["/house", "The House"], ["/house#made", "Made in Portugal"], ["/ambassador", "Ambassador"], ...(FEATURES.rewards ? [["/rewards", "Rewards"] as [string, string]] : [])]],
+  ["For Faith", [["/house", "The House"], ["/house#made", "Made in Portugal"], ["/ambassador", "Ambassador"], ["/sustainability", "Sustainability"], ...(FEATURES.rewards ? [["/rewards", "Rewards"] as [string, string]] : [])]],
   ["Help", [["/help#shipping", "Shipping"], ["/help#returns", "Returns"], ["/help#sizing", "Sizing"], ["/help#contact", "Contact"]]],
 ];
 

@@ -23,6 +23,8 @@ export type Product = {
   fabric?: string[];
   verse: { text: string; ref: string };
   isNew?: boolean;
+  /** Set to false for a piece that is made elsewhere, so its page does not claim otherwise. */
+  madeInPortugal?: boolean;
   /** Shown but not sold yet: the page offers a waitlist instead of the cart. */
   comingSoon?: boolean;
   /** How much to enlarge the first photo when the item sits small in its frame. */
@@ -142,6 +144,18 @@ export const PRODUCTS: Product[] = [
     details: CAP_DETAILS, verse: { text: "Watch ye, stand fast in the faith, quit you like men, be strong.", ref: "1 Corinthians 16:13" },
   },
   {
+    slug: "faith-beanie-navy", family: "faith-beanie", title: "Faith Beanie", subtitle: "Organic Cotton Rib Knit", colour: "French Navy", swatch: "#1f2a44", category: "accessories", price: 2999, sizeLabel: "Size", sizes: ["One size"], isNew: true, madeInPortugal: false,
+    images: ["/images/beanie/beanie_navy_product.jpg", "/images/beanie/beanie_navy_model.jpg", "/images/beanie/beanie_navy_back.jpg"],
+    description: "A fisherman beanie in ribbed navy cotton, with Faith embroidered in off-white blackletter on the folded brim.",
+    details: ["Double-folded brim", "Medium fit, one size"], fabric: ["2x2 rib", "93% organic cotton, 6% recycled polyamide, 1% elastane", "Fabric washed"], verse: { text: "Thou hast covered my head in the day of battle.", ref: "Psalm 140:7" },
+  },
+  {
+    slug: "psalm-shopping-bag-teal", family: "psalm-bag", title: "Psalm Shopping Bag", subtitle: "Heavy Recycled Cotton Canvas", colour: "Deep Teal", swatch: "#1d4157", category: "accessories", price: 3999, sizeLabel: "Size", sizes: ["One size"], isNew: true, madeInPortugal: false,
+    images: ["/images/shopper/shopper-teal-product.jpg", "/images/shopper/shopper-teal-model.jpg", "/images/shopper/shopper-teal-full.jpg"],
+    description: "A roomy canvas shopping bag in deep teal, printed with Psalm 23:1 in off-white.",
+    details: ["Long and short handles", "Hidden snap closure", "Internal pocket"], fabric: ["400 gsm canvas", "100% recycled cotton", "Fabric washed"], verse: { text: "The Lord is my shepherd; I shall not want.", ref: "Psalm 23:1" },
+  },
+  {
     slug: "faith-crew-socks-white", family: "crew-socks", title: "Faith Crew Socks", colour: "White", swatch: "#ffffff", category: "accessories", price: 1999, sizeLabel: "Size", sizes: SOCKS,
     images: ["/images/accessoryC/acc_C_01.jpg"],
     description: "Ribbed cotton crew socks with \"faith\" knitted down the leg.",
@@ -156,6 +170,13 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const bySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
+/** The two lines at the top of a product page: the name, then what it is. */
+export function pageHeading(p: Product) {
+  if (p.subtitle) return { name: p.pageTitle ?? p.title, kind: p.subtitle };
+  if (p.category === "tees") return { name: p.title.replace(/ T-Shirt$/, ""), kind: p.fabric?.some((f) => f.includes("organic")) ? "100% Organic Cotton T-Shirt" : "Cotton T-Shirt" };
+  if (p.category === "hoodies") return { name: p.title, kind: "Heavyweight Cotton Fleece" };
+  return { name: p.title, kind: p.title.includes("Cap") ? "Embroidered Cotton Twill" : "Combed Cotton Blend" };
+}
 export const inCategory = (c: Category) => PRODUCTS.filter((p) => p.category === c);
 export const colourways = (p: Product) => PRODUCTS.filter((x) => x.family === p.family);
 
