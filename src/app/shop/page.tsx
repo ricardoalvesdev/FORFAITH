@@ -50,7 +50,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
         </nav>
 
         <div className="grid grid-cols-2 gap-x-3 gap-y-10 pt-6 lg:grid-cols-4">
-          {items.map((p) => <ProductCard key={p.slug} p={p} />)}
+          {items.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:1024px) 25vw, 50vw" />)}
         </div>
       </div>
 

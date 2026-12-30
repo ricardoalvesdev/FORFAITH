@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const TRACK = { title: "Little Girl Blue", artist: "Nina Simone", id: "2ayfTxIwkeqWoxEzmgJjKS" };
@@ -35,6 +36,17 @@ export function MusicPlayer() {
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const slot = useRef<HTMLDivElement>(null);
+  // On a phone the home page opens with its link beside this button, so the button starts as just the play sign.
+  const home = usePathname() === "/";
+  const [top, setTop] = useState(true);
+  const small = home && top;
+
+  useEffect(() => {
+    const look = () => setTop(window.scrollY < window.innerHeight * 0.3);
+    look();
+    window.addEventListener("scroll", look, { passive: true });
+    return () => window.removeEventListener("scroll", look);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -65,11 +77,11 @@ export function MusicPlayer() {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => { setFailed(false); setOpen(true); }} aria-label={`Play ${TRACK.title} by ${TRACK.artist}`} className="fixed bottom-4 right-4 z-30 flex items-center gap-3 rounded-full bg-[#1f1f1f] py-2 pl-2 pr-5 text-left text-white shadow-sm transition-opacity hover:opacity-90">
+      <button type="button" onClick={() => { setFailed(false); setOpen(true); }} aria-label={`Play ${TRACK.title} by ${TRACK.artist}`} className={`fixed bottom-4 right-4 z-30 flex items-center gap-3 rounded-full bg-[#1f1f1f] py-2 pl-2 pr-5 text-left text-white shadow-sm transition-[opacity,padding,gap] duration-300 hover:opacity-90 ${small ? "max-md:gap-0 max-md:pr-2" : ""}`}>
         <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-ink" aria-hidden>
           <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" className="translate-x-px"><path d="M0 0l10 6-10 6z" /></svg>
         </span>
-        <span className="text-xs leading-tight"><span className="block font-medium">{TRACK.title}</span><span className="block text-white/70">{TRACK.artist}</span></span>
+        <span className={`overflow-hidden whitespace-nowrap text-xs leading-tight transition-[max-width,opacity] duration-300 max-md:max-w-32 ${small ? "max-md:!max-w-0 max-md:opacity-0" : ""}`}><span className="block font-medium">{TRACK.title}</span><span className="block text-white/70">{TRACK.artist}</span></span>
       </button>
     );
   }

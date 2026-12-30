@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { colourways, eur, type Product } from "@/lib/products";
 
-export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, 50vw" }: { p: Product; sizes?: string }) {
+/** Photos taken on pure white: multiplied onto the tile so they get the same light grey ground as the others. */
+const ON_WHITE = ["for-faith-zip-hoodie-grey", "faith-crew-socks-white", "faith-crew-socks-black"];
+
+export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, (min-width:640px) 50vw, 72vw" }: { p: Product; sizes?: string }) {
   const others = colourways(p);
   return (
     <Link href={`/p/${p.slug}`} className="group block">
@@ -13,7 +16,7 @@ export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, 50vw" }: { p:
           fill
           sizes={sizes}
           style={p.zoom ? { scale: p.zoom } : undefined}
-          className={`object-cover transition duration-500 ${p.images[1] ? "group-hover:opacity-0" : "group-hover:scale-[1.03]"}`}
+          className={`object-cover transition duration-500 ${ON_WHITE.includes(p.slug) ? "mix-blend-multiply" : ""} ${p.images[1] ? "group-hover:opacity-0" : "group-hover:scale-[1.03]"}`}
         />
         {p.images[1] && <Image src={p.images[1]} alt="" fill sizes={sizes} className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />}
         {(p.isNew || p.comingSoon) && (
@@ -22,7 +25,7 @@ export function ProductCard({ p, sizes = "(min-width:1024px) 25vw, 50vw" }: { p:
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="cap leading-snug">{p.title}</p>
+          <p className="cap text-balance leading-snug">{p.title.split(/(T-shirt)/i).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}</p>
           <p className="cap mt-1 text-muted">{p.colour}</p>
         </div>
         <p className="cap shrink-0">{eur(p.price)}</p>

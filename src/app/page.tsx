@@ -30,12 +30,12 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-ink text-white">
+      <section className="relative h-[calc(100svh-34px)] min-h-[500px] overflow-hidden bg-ink sm:h-[100svh] sm:min-h-[560px] text-white">
         {/* The sun sits a little left of the middle of the film (47% on average): hang the film by that point so the sun stands above the verse. */}
         <video className="absolute left-1/2 top-1/2 aspect-video w-[calc(max(100vw,177.78svh,996px)*1.06)] max-w-none -translate-x-[47.35%] -translate-y-1/2 object-cover" src="/images/hero/sunrise-loop.mp4" poster="/images/hero/sunrise-loop.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
         {/* The clouds behind the verse are bright: shade the top edge for the menu and the middle for the text. */}
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(30_18_8/0.4),rgb(30_18_8/0.08)_22%,rgb(30_18_8/0.12)_42%,rgb(30_18_8/0.36)_64%,rgb(30_18_8/0.42))]" />
-        <div className="relative flex h-full flex-col items-center px-6 pb-28 pt-28 text-center [text-shadow:0_0_18px_rgb(40_22_8/0.55),0_1px_3px_rgb(40_22_8/0.35)] sm:pb-16">
+        <div className="relative flex h-full flex-col items-center px-6 pb-8 pt-28 text-center [text-shadow:0_0_18px_rgb(40_22_8/0.55),0_1px_3px_rgb(40_22_8/0.35)] sm:pb-16">
           <h1 className="sr-only">For Faith</h1>
           <div className="mb-[2svh] mt-auto max-w-3xl sm:mb-[6svh]">
             <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“For with God nothing shall be impossible.”</p>
@@ -80,8 +80,8 @@ export default function Home() {
           <h2 className="cap">Accessories</h2>
           <Link href="/shop?c=accessories" className="cap link-u">View all</Link>
         </div>
-        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-y-10 sm:px-0 lg:grid-cols-4 [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
-          {accessories.map((p) => <ProductCard key={p.slug} p={p} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 72vw" />)}
+        <div className="swipe-row no-scrollbar -mx-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-3 sm:gap-y-10 lg:grid-cols-4">
+          {accessories.map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
       </Reveal>
 
@@ -103,7 +103,7 @@ export default function Home() {
           <h2 className="cap">The essentials</h2>
           <Link href="/shop" className="cap link-u">View all</Link>
         </div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-10 lg:grid-cols-4">
+        <div className="swipe-row no-scrollbar -mx-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-3 sm:gap-y-10 lg:grid-cols-4">
           {more.map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
       </Reveal>

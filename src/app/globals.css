@@ -223,7 +223,9 @@ body {
 
 .csw-card:not([data-front]) :is(.csw-psalm, .csw-tag) { opacity: 0; }
 
-.csw-card[data-front] { cursor: grab; touch-action: pan-y; }
+/* a finger on the front card moves the card, never the page; the page still
+   scrolls from anywhere beside it, the other cards included */
+.csw-card[data-front] { cursor: grab; touch-action: none; -webkit-touch-callout: none; }
 
 .csw-card:focus-visible { outline: 2px solid var(--fill-on); outline-offset: 3px; }
 
@@ -309,4 +311,16 @@ body {
 @keyframes share-veil { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .share-box[open], .share-box[open]::backdrop { animation: none; }
+}
+
+/* Every row of products on a phone: one size of card, swiped sideways, the next one peeking in. */
+@media (width < 40rem) {
+  .swipe-row {
+    display: flex;
+    gap: 12px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; }
+  .swipe-row > * { width: 72%; flex-shrink: 0; scroll-snap-align: start; }
 }

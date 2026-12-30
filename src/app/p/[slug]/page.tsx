@@ -67,7 +67,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
 
       <section className="mx-auto max-w-[1600px] px-4 pt-24 sm:px-6">
         <h2 className="cap mb-6">You may also like</h2>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-10 lg:grid-cols-4">
+        <div className="swipe-row no-scrollbar -mx-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-3 sm:gap-y-10 lg:grid-cols-4">
           {related.map((x) => <ProductCard key={x.slug} p={x} />)}
         </div>
       </section>

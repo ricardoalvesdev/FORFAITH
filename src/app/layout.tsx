@@ -39,14 +39,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
           {/* Links and newsletter, then a thin bar with the name in the middle. */}
           <footer className="mt-32 bg-ink text-white">
-            <div className="mx-auto grid max-w-[1400px] gap-12 px-5 pb-20 pt-20 sm:px-8 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
-              <div>
+            <div className="mx-auto grid max-w-[1400px] px-6 pb-10 pt-14 sm:px-8 md:grid-cols-3 md:gap-12 md:pb-20 md:pt-20 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+              <div className="md:col-span-3 lg:col-span-1">
                 <p className="text-2xl font-medium tracking-tight">Stay close</p>
-                <p className="mt-2 max-w-sm text-sm text-white/60">One verse a week, and first word on new pieces. Leave whenever you like.</p>
+                <p className="mt-2 max-w-sm text-balance text-[15px] leading-relaxed text-white/60 md:text-sm">One verse a week, and first word on new pieces. Leave whenever you like.</p>
                 <div className="mt-6"><Newsletter variant="box" cta="Subscribe" /></div>
               </div>
+              {/* Phones: each list folds behind its title, so the footer stays short. */}
+              <div className="mt-12 border-b border-white/15 md:hidden">
+                {COLUMNS.map(([title, links]) => (
+                  <details key={title} className="group border-t border-white/15">
+                    <summary className="cap flex cursor-pointer list-none items-center justify-between py-5 [&::-webkit-details-marker]:hidden">
+                      {title} <span aria-hidden className="text-xl font-light leading-none text-white/60 transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <ul className="-mt-1 pb-4 text-[15px]">
+                      {links.map(([href, label]) => (
+                        <li key={label}><Link href={href} className="block py-2.5 text-white/75">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </div>
               {COLUMNS.map(([title, links]) => (
-                <div key={title}>
+                <div key={title} className="max-md:hidden">
                   <p className="font-[family-name:var(--font-mono-ui)] text-[0.7rem] uppercase tracking-[0.04em] text-white/45">{title}</p>
                   <ul className="mt-4 space-y-2.5 text-sm">
                     {links.map(([href, label]) => (
@@ -56,9 +71,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </div>
               ))}
             </div>
-            <div className="border-t border-white/10">
-              <div className="mx-auto grid max-w-[1400px] items-center justify-items-center gap-4 px-5 py-8 text-center font-[family-name:var(--font-mono-ui)] text-[0.7rem] uppercase tracking-[0.04em] text-white/45 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:py-6">
-                <Link href="/" className="wordmark font-[family-name:var(--font-sans-ui)] text-[18px] text-white lg:order-2" aria-label="For Faith home">For Faith</Link>
+            <div className="border-white/10 md:border-t">
+              <div className="mx-auto grid max-w-[1400px] items-center justify-items-center gap-4 px-6 pb-28 pt-6 text-center font-[family-name:var(--font-mono-ui)] text-[0.7rem] uppercase tracking-[0.04em] text-white/45 max-md:gap-3 max-md:font-[family-name:var(--font-sans-ui)] sm:px-8 md:pt-8 lg:grid-cols-[1fr_auto_1fr] lg:py-6">
+                <Link href="/" className="wordmark font-[family-name:var(--font-sans-ui)] text-[18px] text-white max-md:mb-3 max-md:text-[26px] lg:order-2" aria-label="For Faith home">For Faith</Link>
                 <p className="lg:order-1 lg:justify-self-start">Made in Portugal · EU shipping · <span className="whitespace-nowrap">© 2026 For Faith</span></p>
                 <p className="lg:order-3 lg:justify-self-end">Draft: payments simulated</p>
               </div>

@@ -66,7 +66,7 @@ export default function CheckoutPage() {
           <p className="mt-4 text-ink-2">Start with something new from this season.</p>
           <Link href="/shop" className="btn mt-8">Shop the collection</Link>
         </div>
-        <div className="mt-20 grid grid-cols-2 gap-x-3 gap-y-10 lg:grid-cols-4">
+        <div className="swipe-row no-scrollbar -mx-4 mt-20 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-3 sm:gap-y-10 lg:grid-cols-4">
           {PRODUCTS.filter((p) => p.isNew && !p.comingSoon).slice(0, 4).map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
       </div>

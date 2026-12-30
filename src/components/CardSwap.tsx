@@ -5,8 +5,8 @@
    changed: the pictures and psalms, and on wide screens larger cards
    standing upright and opening out evenly to both sides. Phones keep the
    original's slanted stack. The other cards can be pressed, a drag in the
-   row goes either way, keyboard use, and up-and-down swipes still scroll
-   the page. */
+   row goes either way, keyboard use, and a finger on the front card pans
+   it freely instead of scrolling the page. */
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -82,7 +82,10 @@ export function CardSwap({
     const el = e.currentTarget;
     s.drag = { id, real: e.nativeEvent.isTrusted, pid: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, t: e.timeStamp };
     el.style.transition = "none";
-    const rub = (d: number) => 160 * Math.tanh(d / 160);
+    /* a finger gets a longer band and moves the card as far down as across */
+    const touch = e.pointerType === "touch";
+    const reach = touch ? 260 : 160, fall = touch ? 1 : 0.3;
+    const rub = (d: number) => reach * Math.tanh(d / reach);
     const mine = (ev: PointerEvent) => !!s.drag && ev.pointerId === s.drag.pid && ev.isTrusted === s.drag.real;
     const mv = (ev: PointerEvent) => {
       if (!mine(ev) || !s.drag) return;
@@ -90,7 +93,7 @@ export function CardSwap({
       d.dx = ev.clientX - d.x;
       d.dy = ev.clientY - d.y;
       const x = rub(d.dx), y = rub(d.dy);
-      el.style.transform = `var(--lean) translate(${x.toFixed(1)}px, ${(y * 0.3).toFixed(1)}px) rotate(${(x * 0.03).toFixed(2)}deg)`;
+      el.style.transform = `var(--lean) translate(${x.toFixed(1)}px, ${(y * fall).toFixed(1)}px) rotate(${(x * 0.03).toFixed(2)}deg)`;
     };
     const up = (ev: PointerEvent) => {
       if (!mine(ev) || !s.drag) return;
