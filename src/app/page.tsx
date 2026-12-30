@@ -31,15 +31,15 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-ink text-white">
-        <video className="absolute inset-0 h-full w-full object-cover" src="/images/hero/sunrise-loop.mp4" poster="/images/hero/sunrise-loop.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
+        {/* The sun sits a little left of the middle of the film (47% on average): hang the film by that point so the sun stands above the verse. */}
+        <video className="absolute left-1/2 top-1/2 aspect-video w-[calc(max(100vw,177.78svh,996px)*1.06)] max-w-none -translate-x-[47.35%] -translate-y-1/2 object-cover" src="/images/hero/sunrise-loop.mp4" poster="/images/hero/sunrise-loop.jpg" preload="auto" autoPlay muted loop playsInline aria-hidden />
         {/* The clouds behind the verse are bright: shade the top edge for the menu and the middle for the text. */}
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(30_18_8/0.4),rgb(30_18_8/0.08)_22%,rgb(30_18_8/0.12)_42%,rgb(30_18_8/0.36)_64%,rgb(30_18_8/0.42))]" />
         <div className="relative flex h-full flex-col items-center px-6 pb-28 pt-28 text-center [text-shadow:0_0_18px_rgb(40_22_8/0.55),0_1px_3px_rgb(40_22_8/0.35)] sm:pb-16">
           <h1 className="sr-only">For Faith</h1>
-          <div className="mb-[2svh] mt-auto max-w-3xl sm:mb-[9svh]">
+          <div className="mb-[2svh] mt-auto max-w-3xl sm:mb-[6svh]">
             <p className="verse text-balance text-2xl leading-snug sm:text-4xl">“For with God nothing shall be impossible.”</p>
             <p className="cap mt-6 text-white/80">Luke 1:37</p>
-            <p className="mx-auto mt-8 max-w-md leading-relaxed text-white/90">Every piece carries a verse. Every verse carries a purpose. <span className="sm:block">Every design tells a story rooted in God.</span></p>
           </div>
           <Link href="/shop" className="cap link-u mt-8">View collection</Link>
         </div>
