@@ -20,7 +20,6 @@ async function copy(text: string) {
 /* Outline icons from Tabler (tabler.io/icons), MIT licensed, copyright Paweł Kuna. */
 const ICONS = {
   share: ["M12 15V3", "M8 6.5L12 3l4 3.5", "M8 10H5v11h14V10h-3"],
-  save: ["M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2", "M7 11l5 5 5-5", "M12 4v12"],
   instagram: ["M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z", "M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0", "M16.5 7.5v.01"],
   whatsapp: ["M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21", "M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"],
   x: ["M4 4l11.733 16H20L8.267 4z", "M4 20l6.768-6.768", "M13.228 10.772L20 4"],
@@ -39,9 +38,9 @@ function Icon({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
 }
 
 /**
- * Share or save one psalm. On a phone, one button opens the phone's own share
+ * Share one psalm. On a phone, one button opens the phone's own share
  * menu with the finished picture. On a wider screen, Share opens a box with the
- * places to post it, and Save keeps the picture. A phone browser without a share
+ * places to post it. A phone browser without a share
  * menu gets the box too. Instagram takes no posts from a website, so there the
  * picture is saved and the words are copied, ready to post.
  */
@@ -121,7 +120,6 @@ export function SharePsalm({ psalm }: { psalm: Psalm }) {
     <div className="mt-7 flex justify-center gap-3 px-4">
       <button type="button" onPointerDown={load} onClick={phoneShare} aria-label={`Share ${psalm.title}`} className="cap flex min-h-11 items-center gap-2.5 rounded-full border border-line px-6 md:hidden"><Icon name="share" size={17} />Share</button>
       <button type="button" onClick={open} aria-haspopup="dialog" className={`${button} max-md:hidden bg-ink text-white hover:bg-[#333]`}><Icon name="share" size={17} />Share</button>
-      <a href={psalm.share} download={fileName} className={`${button} max-md:hidden hover:bg-ink hover:text-white`}><Icon name="save" size={17} />Save</a>
 
       <dialog
         ref={box}

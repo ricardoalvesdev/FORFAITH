@@ -112,7 +112,7 @@ export default function Home() {
       <Reveal as="section" className="pt-24 sm:pt-32">
         <div className="mb-10 px-6 text-center sm:mb-14">
           <h2 className="heading text-2xl sm:text-3xl">A psalm for today</h2>
-          <p className="mx-auto mt-3 max-w-[34ch] text-balance text-[15px] leading-relaxed text-ink-2 sm:mt-4 sm:max-w-none sm:text-base">Share a message of hope with someone you love.</p>
+          <p className="mx-auto mt-3 max-w-[34ch] text-balance text-[15px] leading-relaxed text-ink-2 sm:mt-4 sm:max-w-none sm:text-base">A daily reminder of God’s grace.</p>
         </div>
         <CardSwap />
       </Reveal>

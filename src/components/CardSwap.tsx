@@ -179,6 +179,7 @@ export function CardSwap({
         })}
       </div>
     </div>
+    <p className="mx-auto mt-8 max-w-[34ch] text-balance px-6 text-center text-[15px] leading-relaxed text-ink-2 sm:mt-10 sm:max-w-none sm:text-base">Share a message of hope with your loved ones.</p>
     <SharePsalm key={shown.id} psalm={shown} />
     </>
   );
